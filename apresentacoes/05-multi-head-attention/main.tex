@@ -1,0 +1,200 @@
+
+\documentclass[aspectratio=169,xcolor=table]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[portuguese]{babel}
+\usepackage{amsmath}
+\usepackage{tabularx,booktabs}
+
+\usetheme{DCC}
+\setbeamertemplate{itemize items}[circle]
+\setlength{\parskip}{0.5em}
+\setbeamersize{text margin left=1cm,text margin right=0.6cm}
+\graphicspath{{imgs/}}
+
+\author[João Victor, Lucas Rapozo, Antoniel Magalhães]{\textbf{João Victor}\\[0.12cm]\textbf{Lucas Rapozo}\\[0.12cm]\textbf{Antoniel Magalhães}}
+\title{{\Large Analyzing Multi-Head Self-Attention:}\\[0.1cm]{\normalsize Specialized Heads Do the Heavy Lifting, the Rest Can Be Pruned}}
+\date{}
+
+\newcommand{\fonte}[1]{\par\vspace{0.12cm}{\scriptsize\color{gray}Fonte: Voita et al. (ACL 2019), #1.}}
+
+\begin{document}
+\hypersetup{pdfauthor={João Victor, Lucas Rapozo, Antoniel Magalhães},pdftitle={Analyzing Multi-Head Self-Attention: Specialized Heads Do the Heavy Lifting, the Rest Can Be Pruned}}
+
+% 1 | 0:00--0:20 | João Victor
+\begin{frame}[plain,noframenumbering]\titlepage\end{frame}
+
+% 2 | 0:20--1:15 | João Victor
+\begin{frame}{O problema: o que fazem as múltiplas cabeças de atenção?}
+\begin{block}{Cenário experimental (Transformer Base em tradução automática)}
+\centering\small
+$N = 6$ camadas $\times$ $h = 8$ cabeças = \textbf{48 cabeças} por bloco de atenção (144 no total)
+\end{block}
+\begin{itemize}\setlength{\itemsep}{0.55em}
+\item No Transformer, usar 8 cabeças supera 1 cabeça do mesmo porte em quase \textbf{1 ponto BLEU}, mas o papel individual de cada cabeça era pouco compreendido.
+\item Análises anteriores faziam média ou pegavam o peso máximo entre todas as cabeças, ocultando especializações individuais.
+\item \textbf{Pares e domínios avaliados:} EN--RU, EN--DE e EN--FR no WMT (2,5M de pares cada) e EN--RU no OpenSubtitles2018 (6M de pares).
+\end{itemize}
+\fonte{seções 1, 2, 3 e Apêndice B}
+\end{frame}
+
+% 3 | 1:15--2:20 | João Victor
+\begin{frame}{Identificando cabeças importantes: LRP versus Confiança}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{LRP (Layer-wise Relevance Propagation)}
+\begin{itemize}\setlength{\itemsep}{0.45em}
+\item Propaga a relevância do \textit{logit} top-1 previsto para trás, camada por camada, sem usar gradientes.
+\item Mede a contribuição relativa de cada cabeça do encoder para a tradução final.
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Confiança (\textit{Confidence})}
+\begin{itemize}\setlength{\itemsep}{0.45em}
+\item Média do maior peso de atenção atribuído pela cabeça (excluindo o token \texttt{<eos>}).
+\item Cabeças confiantes concentram quase toda a atenção em um único token.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\vspace{0.2cm}
+\begin{itemize}\setlength{\itemsep}{0.4em}
+\item \textbf{Achado central:} em cada camada, poucas cabeças têm alta relevância no LRP, concordando fortemente com a confiança --- exceto na \textbf{camada 1}, onde a cabeça mais relevante tem baixa confiança média.
+\end{itemize}
+\fonte{seção 4, Figuras 1--2 e Apêndice A}
+\end{frame}
+
+% 4 | 2:20--3:20 | João Victor
+\begin{frame}{Os três papéis linguísticos das cabeças especializadas}
+\begin{tabularx}{\textwidth}{@{}p{2.7cm}X@{}}
+\toprule
+\textbf{Função} & \textbf{Critério de identificação e comportamento observado}\\\midrule
+\textbf{Posicionais} & $\ge 90\%$ do tempo o peso máximo aponta para posição relativa fixa (\texttt{-1} ou \texttt{+1}); peso máximo médio $> 0{,}8$ em todos os pares de línguas.\\[0.45em]
+\textbf{Sintáticas} & Acurácia $\ge 10\%$ acima da baseline posicional para dependências do CoreNLP (\texttt{nsubj}, \texttt{dobj}, \texttt{amod}, \texttt{advmod}). Ex. EN--RU: \texttt{dobj} ($v \to o$) atinge \textbf{78\% vs. 41\%} (WMT); \texttt{nsubj} ($v \to s$) atinge \textbf{77\% vs. 45\%} (OpenSubtitles).\\[0.45em]
+\textbf{Palavras raras} & Sempre a cabeça mais relevante da \textbf{camada 1}; aponta para o token menos frequente da frase (66\% no mais raro e \textbf{83\%} nos 2 mais raros no OpenSubtitles).\\\bottomrule
+\end{tabularx}
+\fonte{seções 5.1--5.3, Tabela 1 e Figuras 3--5}
+\end{frame}
+
+% 5 | 3:20--4:25 | Lucas Rapozo
+\begin{frame}{Como testar se o resto é redundante? Poda diferenciável}
+\begin{block}{Gates estocásticos por cabeça e relaxamento da norma $L_0$}
+\centering\small
+$\text{MultiHead}(Q, K, V) = \text{Concat}_i(g_i \cdot \text{head}_i)W^O$ \quad\text{e}\quad $\mathcal{L}(\theta, \phi) = \mathcal{L}_{\text{xent}}(\theta, \phi) + \lambda \sum_{i=1}^{h} \bigl(1 - P(g_i = 0 \mid \phi_i)\bigr)$
+\end{block}
+\begin{itemize}\setlength{\itemsep}{0.55em}
+\item Cada cabeça recebe um escalar $g_i$ independente da entrada; penalizar a norma $L_0$ desligaria cabeças inúteis, mas ela não é diferenciável.
+\item Solução: modelar $g_i \in [0, 1]$ pela distribuição \textbf{Hard Concrete} (relaxamento estocástico com massa exata em $0$ e $1$) e otimizar via \textit{reparameterization trick}.
+\item Parte-se do modelo já convergido e varia-se $\lambda$ para controlar a esparsidade; no teste, os \textit{gates} convergem para $0$ ou $1$, virando um Transformer padrão menor.
+\end{itemize}
+\fonte{seção 6.1 e Figura 6}
+\end{frame}
+
+% 6 | 4:25--5:50 | Lucas Rapozo
+\begin{frame}{Evidência 1: Poda no Encoder (Decoder congelado)}
+\textbf{Qualidade de tradução (BLEU) no EN--RU retendo poucas cabeças do encoder}
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+\toprule
+\textbf{Domínio (EN--RU)} & \textbf{Cabeças retidas} & \textbf{Cabeças podadas} & \textbf{Queda no BLEU}\\\midrule
+WMT (2,5M pares; base 29,6) & \textbf{10 de 48} & 38 (79\%) & apenas \textbf{-0,15}\\[0.35em]
+OpenSubtitles (6M pares; base 32,4) & \textbf{4 de 48} & 44 (92\%) & apenas \textbf{-0,25}\\\bottomrule
+\end{tabularx}\par
+\vspace{0.25cm}
+\begin{itemize}\setlength{\itemsep}{0.5em}
+\item Os parâmetros do \textbf{decoder foram congelados} durante a poda para impedir que funções do encoder migrassem para o decoder.
+\item Se todas as cabeças de uma camada forem podadas, a informação flui apenas pela conexão residual.
+\end{itemize}
+\fonte{seção 6.2.1 e Figura 7}
+\end{frame}
+
+% 7 | 5:50--7:00 | Lucas Rapozo
+\begin{frame}{Evidência 2: Quais cabeças sobrevivem à poda?}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.52\textwidth}
+\begin{block}{Ordem de sobrevivência no OpenSubtitles}
+\begin{itemize}\setlength{\itemsep}{0.45em}
+\item \textbf{48 $\to$ 17 cabeças:} 2/3 das cabeças são removidas, mas \textbf{todas} as funções especializadas (posicionais, sintáticas e palavras raras) são preservadas.
+\item \textbf{17 $\to$ 6 cabeças:} quase todas as cabeças sem papel conhecido desaparecem primeiro.
+\item \textbf{5 $\to$ 2 cabeças:} ocorre \textbf{fusão de papéis} (\textit{drift}): cabeças posicionais passam a rastrear relações sintáticas simultaneamente.
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.44\textwidth}
+\begin{itemize}\setlength{\itemsep}{0.6em}
+\item Os resultados da poda confirmam independentemente o ranking do LRP.
+\item As cabeças que realizam funções linguísticas interpretáveis são as \textbf{últimas a serem removidas}.
+\item As demais cabeças, sem papel claro, eram majoritariamente redundantes.
+\end{itemize}
+\end{column}
+\end{columns}
+\fonte{seção 6.2.2 e Figura 8}
+\end{frame}
+
+% 8 | 7:00--7:55 | Antoniel Magalhães
+\begin{frame}{Evidência 3: Podando toda a rede versus treino do zero}
+{\small\textbf{BLEU com \textit{gates} nos 3 blocos (\texttt{enc/dec/dec-enc}, EN--RU)}}\par\vspace{0.1cm}
+{\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+\toprule
+\textbf{Base e config. (\texttt{e/d/d-e})} & \textbf{Ativas} & \textbf{Poda} & \textbf{Do zero}\\\midrule
+WMT --- baseline (\texttt{48/48/48}) & 144 & 29,60 & ---\\
+WMT --- esparso 1 (\texttt{14/31/30}) & 75 & \textbf{29,62} & 29,47\\
+WMT --- esparso 2 (\texttt{12/21/25}) & 58 & \textbf{29,36} & 28,95\\
+WMT --- esparso 4 (\texttt{5/9/12}) & 26 & \textbf{28,90} & 28,41\\\midrule
+OpenSubtitles --- baseline (\texttt{48/48/48}) & 144 & 32,40 & ---\\
+OpenSubtitles --- esparso 3 (\texttt{6/9/13}) & 28 & \textbf{32,27} & 31,84\\\bottomrule
+\end{tabularx}}\par\vspace{0.12cm}
+{\small\textbf{Padrão:} treinar a rede esparsa do zero perde mais BLEU do que podar o modelo convergido.}
+\fonte{seção 6.3.1 e Tabela 2}
+\end{frame}
+
+% 9 | 7:55--9:00 | Antoniel Magalhães
+\begin{frame}{Hierarquia das atenções e papéis nas camadas do Decoder}
+\begin{columns}[t,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{Sensibilidade por tipo de atenção}
+\begin{enumerate}\setlength{\itemsep}{0.45em}
+\item \textbf{Encoder self-attention:} a mais redundante; é podada primeiro (até 3/4 sem perda no WMT).
+\item \textbf{Decoder-encoder:} a mais crítica e preservada (sem ela não há tradução).
+\item \textbf{Decoder self-attention:} atua como modelo de língua; quase tão crítica quanto \textit{dec-enc} no WMT (frases de 24 tokens) e menos no OpenSubtitles (8 tokens).
+\end{enumerate}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Especialização no Decoder (WMT)}
+\begin{itemize}\setlength{\itemsep}{0.55em}
+\item \textbf{Camadas inferiores (1--4):} retêm mais cabeças de \textit{self-attention} $\Rightarrow$ focadas em modelagem de língua do idioma alvo.
+\item \textbf{Camadas superiores (5--6):} retêm mais cabeças de \textit{decoder-encoder} $\Rightarrow$ focadas em condicionar a geração na frase de origem.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\fonte{seção 6.3.2 e Figuras 9--10}
+\end{frame}
+
+% 10 | 9:00--10:00 | Antoniel Magalhães
+\begin{frame}{Conclusão e limites da evidência}
+\begin{itemize}\setlength{\itemsep}{0.6em}
+\item Apenas uma pequena fração das cabeças carrega o ``trabalho pesado'' da tradução, exercendo papéis interpretáveis (posição adjacente, sintaxe e palavras raras).
+\item A poda com \textit{Hard Concrete} valida o LRP e remove a maioria das cabeças com perda mínima de BLEU, mantendo a estrutura de um Transformer padrão na inferência.
+\item \textbf{Limite de treinamento:} modelos esparsos não alcançam o mesmo BLEU quando treinados do zero --- a superparametrização inicial ajuda as cabeças a descobrir papéis úteis.
+\item \textbf{Escopo da avaliação:} o estudo concentra-se no Transformer Base para tradução automática medida em BLEU e usa \textit{parsers} automáticos (CoreNLP) para detectar sintaxe.
+\end{itemize}
+\fonte{seções 5.2, 6.3 e 8; análise crítica da equipe}
+\end{frame}
+
+\appendix
+\begin{frame}[noframenumbering]{Artigo de referência}
+\textbf{Analyzing Multi-Head Self-Attention: Specialized Heads Do the Heavy Lifting, the Rest Can Be Pruned}
+
+Elena Voita; David Talbot; Fedor Moiseev; Rico Sennrich; Ivan Titov. Yandex, University of Amsterdam, University of Edinburgh, University of Zurich e MIPT. \textit{Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics (ACL 2019)}, pp. 5797--5808, Florença, Itália, 2019.
+
+\href{https://github.com/lena-voita/the-story-of-heads}{Código oficial: github.com/lena-voita/the-story-of-heads}
+
+\small Síntese baseada no PDF oficial da ACL 2019. As equações, tabelas e achados reproduzem as Seções 2--8, Tabelas 1--2, Figuras 1--10 e Apêndices A--B do artigo.
+\end{frame}
+
+\end{document}
