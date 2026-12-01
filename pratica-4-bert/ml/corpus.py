@@ -6,40 +6,29 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from ml import herdar
+
 ROOT = Path(__file__).resolve().parent.parent
-ORIGEM = ROOT.parent / "pratica-1-stil" / "corpus" / "json"
-SNAPSHOT = ROOT / "corpus" / "stil2017-pt.jsonl"
+SNAPSHOT_PT = ROOT / "corpus" / "stil2017-pt.jsonl"
 
 
 def gerar_snapshot() -> Path:
-    """Reutiliza o snapshot versionado; na primeira execução, importa a Prática 1."""
-    if SNAPSHOT.exists():
-        return SNAPSHOT
-    arquivos = sorted(ORIGEM.glob("article_*.json"))
-    if not arquivos:
-        raise FileNotFoundError(f"Corpus da Prática 1 ausente: {ORIGEM}")
-    artigos = []
-    for arquivo in arquivos:
-        artigo = json.loads(arquivo.read_text(encoding="utf-8"))
-        if artigo["idioma"] == "pt":
-            artigos.append({
-                "id": arquivo.stem,
-                **{campo: artigo[campo] for campo in
-                   ("titulo", "idioma", "artigo_completo", "pos_tagger")},
-            })
-    if not artigos or any(not a["artigo_completo"].strip() for a in artigos):
-        raise ValueError("Corpus em português vazio ou com artigo sem texto.")
-    SNAPSHOT.parent.mkdir(parents=True, exist_ok=True)
-    SNAPSHOT.write_text(
-        "".join(json.dumps(a, ensure_ascii=False) + "\n" for a in artigos),
-        encoding="utf-8",
-    )
-    return SNAPSHOT
+    """Garante o snapshot principal via ml/herdar.py (com fallback legado stil2017-pt.jsonl)."""
+    if herdar.SNAPSHOT.exists():
+        return herdar.SNAPSHOT
+    if SNAPSHOT_PT.exists():
+        return SNAPSHOT_PT
+    return herdar.run()
 
 
 def carregar() -> list[dict]:
-    return [json.loads(linha) for linha in
-            gerar_snapshot().read_text(encoding="utf-8").splitlines() if linha.strip()]
+    if herdar.SNAPSHOT.exists():
+        return herdar.carregar(idioma="pt")
+    return [
+        json.loads(linha)
+        for linha in gerar_snapshot().read_text(encoding="utf-8").splitlines()
+        if linha.strip()
+    ]
 
 
 def frequencias(artigos: list[dict], classe: str) -> Counter:

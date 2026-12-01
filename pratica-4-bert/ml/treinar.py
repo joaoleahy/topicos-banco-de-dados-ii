@@ -11,6 +11,8 @@ from transformers import AutoModelForMaskedLM, DataCollatorForLanguageModeling
 def fixar_semente(seed):
     random.seed(seed)
     torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
 
 
 def escolher_dispositivo():
@@ -64,7 +66,6 @@ def avaliar(modelo, lotes, device):
     return soma / total
 
 
-
 def treinar_epoca(modelo, lotes, otimizador, device, limite_gradiente):
     """Atualiza os pesos e retorna a perda média por token-alvo da época."""
     modelo.train()
@@ -87,6 +88,64 @@ def treinar_epoca(modelo, lotes, otimizador, device, limite_gradiente):
     if not total:
         raise ValueError('Nenhum token selecionado no treino.')
     return soma / total
+
+
+def treinar_com_early_stopping(
+    modelo,
+    tokenizer,
+    lotes_treino,
+    validacao_fixa,
+    otimizador,
+    device,
+    destino,
+    max_epocas=15,
+    paciencia=3,
+    limite_gradiente=1.0,
+):
+    """Executa o loop de épocas com parada antecipada e recarrega o melhor checkpoint."""
+    historico = []
+    melhor_perda = float('inf')
+    melhor_epoca = None
+    epocas_sem_melhora = 0
+    motivo_parada = 'limite de épocas'
+
+    for epoca in range(1, max_epocas + 1):
+        print(f'Época {epoca}/{max_epocas}')
+        perda_treino = treinar_epoca(
+            modelo, lotes_treino, otimizador, device,
+            limite_gradiente=limite_gradiente,
+        )
+        perda_validacao = avaliar(modelo, validacao_fixa, device)
+
+        historico.append({
+            'epoca': epoca,
+            'loss_treino': perda_treino,
+            'loss_validacao': perda_validacao,
+        })
+        print(f'Treino: {perda_treino:.4f}; validação: {perda_validacao:.4f}')
+
+        if perda_validacao < melhor_perda:
+            melhor_perda = perda_validacao
+            melhor_epoca = epoca
+            salvar_modelo(modelo, tokenizer, destino)
+            epocas_sem_melhora = 0
+        else:
+            epocas_sem_melhora += 1
+            print(f'Sem melhora: {epocas_sem_melhora}/{paciencia}')
+
+        if epocas_sem_melhora >= paciencia:
+            motivo_parada = 'early stopping'
+            print(f'Parada antecipada na época {epoca}; melhor época: {melhor_epoca}.')
+            break
+
+    del otimizador, modelo
+    melhor_modelo = carregar_modelo(destino, device)
+    return melhor_modelo, {
+        'historico': historico,
+        'melhor_perda': melhor_perda,
+        'melhor_epoca': melhor_epoca,
+        'motivo_parada': motivo_parada,
+    }
 
 
 def salvar_modelo(modelo, tokenizer, destino):
