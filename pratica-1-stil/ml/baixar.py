@@ -35,12 +35,18 @@ FILES_DIR = ROOT / "corpus" / "files"
 DATA_DIR = ROOT / "corpus" / "data"
 META_FILE = DATA_DIR / "artigos.json"
 
-HEADERS = {"User-Agent": "stil-2017-corpus/0.1 (trabalho de disciplina)"}
 DELAY = 0.7  # educacao com o servidor do SBC
 
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Accept": "application/pdf,text/html;q=0.9,*/*;q=0.8",
+}
 
-def get(url: str) -> requests.Response:
-    r = requests.get(url, headers=HEADERS, timeout=60)
+def get(url: str, referer: str | None = None) -> requests.Response:
+    headers = dict(HEADERS)
+    if referer:
+        headers["Referer"] = referer
+    r = requests.get(url, headers=headers, timeout=60, allow_redirects=True)
     r.raise_for_status()
     return r
 
@@ -71,7 +77,10 @@ def first_page(soup: BeautifulSoup) -> int:
 
 
 def pdf_ok(caminho: Path) -> bool:
-    return caminho.exists() and caminho.stat().st_size > 0
+    if not caminho.exists() or caminho.stat().st_size == 0:
+        return False
+    with caminho.open("rb") as f:
+        return f.read(4) == b"%PDF"
 
 
 def corpus_pronto() -> bool:
@@ -87,11 +96,17 @@ def baixar_pdfs(registros: list[dict], force: bool = False) -> None:
         if pdf_ok(destino) and not force:
             print(f"  {reg['storage_key']} ja existia", file=sys.stderr)
             continue
-        if not reg.get("pdf_url"):
+        pdf_url = reg.get("pdf_url", "")
+        if not pdf_url:
             print(f"  {reg['storage_key']} SEM pdf_url", file=sys.stderr)
             continue
+        pdf_url = pdf_url.replace("/article/view/", "/article/download/")
         try:
-            destino.write_bytes(get(reg["pdf_url"]).content)
+            resp = get(pdf_url, referer=reg.get("informacoes_url"))
+            if not resp.content.startswith(b"%PDF"):
+                print(f"  erro: {pdf_url} retornou {resp.headers.get('Content-Type')} (url final: {resp.url})", file=sys.stderr)
+                continue
+            destino.write_bytes(resp.content)
             print(f"  {reg['storage_key']} baixado", file=sys.stderr)
         except Exception as e:  # noqa: BLE001
             print(f"  erro no pdf: {e}", file=sys.stderr)
