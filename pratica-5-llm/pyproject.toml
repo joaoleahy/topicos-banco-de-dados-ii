@@ -1,0 +1,12 @@
+[project]
+name = "pratica-5-llm"
+version = "0.1.0"
+description = "PRÁTICA 5 — Qwen 3.5 2B ajustado (LoRA) no Modal e servido via Ollama"
+requires-python = ">=3.11"
+dependencies = [
+    "ipykernel",
+    "modal>=1.6",
+]
+
+[tool.uv]
+package = false
