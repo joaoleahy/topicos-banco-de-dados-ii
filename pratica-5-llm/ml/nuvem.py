@@ -232,6 +232,10 @@ def treinar(treino: list[dict], validacao: list[dict], config: dict) -> dict:
         task_type="CAUSAL_LM",
     )
     modelo = get_peft_model(base, lora)
+    if LOCAL:
+        # Na T4 (16 GB) as ativações do lote não cabem: guarda só a entrada de cada
+        # camada e recalcula o resto no backward. Mais lento, com os mesmos gradientes.
+        modelo.gradient_checkpointing_enable({"use_reentrant": False})
     treinaveis = sum(p.numel() for p in modelo.parameters() if p.requires_grad)
     total = sum(p.numel() for p in modelo.parameters())
     print(f"Parâmetros treináveis: {treinaveis:,} de {total:,} ({treinaveis / total:.2%})")
