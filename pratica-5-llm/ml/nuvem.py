@@ -318,11 +318,19 @@ def treinar(treino: list[dict], validacao: list[dict], config: dict) -> dict:
 def _subir_ollama():
     import subprocess
     import time
+    from pathlib import Path
 
     import requests
 
+    env = os.environ.copy()
+    if LOCAL:
+        cuda_dirs = [d for d in ("/usr/lib64-nvidia", "/usr/local/cuda/lib64") if Path(d).is_dir()]
+        if cuda_dirs:
+            atual = env.get("LD_LIBRARY_PATH", "")
+            env["LD_LIBRARY_PATH"] = ":".join(cuda_dirs + ([atual] if atual else []))
+
     log = open("/tmp/ollama.log", "w")
-    processo = subprocess.Popen(["ollama", "serve"], stdout=log, stderr=subprocess.STDOUT)
+    processo = subprocess.Popen(["ollama", "serve"], stdout=log, stderr=subprocess.STDOUT, env=env)
     for _ in range(60):
         try:
             requests.get("http://127.0.0.1:11434/api/version", timeout=1).raise_for_status()
@@ -343,6 +351,7 @@ def _criar_modelo_ollama(variante: str) -> str:
         modelfile.write_text(
             f"FROM {GGUF[variante]}\n"
             "PARAMETER temperature 0\n"
+            "PARAMETER num_ctx 512\n"
             "PARAMETER num_predict 16\n"
             'PARAMETER stop "<|im_end|>"\n'
         )
@@ -357,7 +366,6 @@ def classificar(textos: list[str], variante: str) -> dict:
     Usamos `raw: true` com o prompt já formatado pelo tokenizador do Qwen. Assim o
     texto que o Ollama recebe é idêntico ao usado no treino.
     """
-    import subprocess
     import time
 
     import requests
@@ -372,6 +380,20 @@ def classificar(textos: list[str], variante: str) -> dict:
     try:
         nome = _criar_modelo_ollama(variante)
         versao = requests.get("http://127.0.0.1:11434/api/version").json()["version"]
+
+        # Warm-up: força o carregamento do GGUF na VRAM antes do loop de inferência.
+        requests.post(
+            "http://127.0.0.1:11434/api/generate",
+            json={
+                "model": nome,
+                "prompt": "ok",
+                "raw": True,
+                "stream": False,
+                "options": {"temperature": 0, "num_ctx": 512, "num_predict": 1},
+            },
+            timeout=300,
+        ).raise_for_status()
+
         respostas = []
         inicio = time.time()
         for texto in textos:
@@ -382,9 +404,14 @@ def classificar(textos: list[str], variante: str) -> dict:
                     "prompt": _prompt(tokenizer, texto),
                     "raw": True,
                     "stream": False,
-                    "options": {"temperature": 0, "num_predict": 16, "stop": ["<|im_end|>"]},
+                    "options": {
+                        "temperature": 0,
+                        "num_ctx": 512,
+                        "num_predict": 16,
+                        "stop": ["<|im_end|>"],
+                    },
                 },
-                timeout=120,
+                timeout=300,
             )
             r.raise_for_status()
             respostas.append(r.json()["response"].strip())
