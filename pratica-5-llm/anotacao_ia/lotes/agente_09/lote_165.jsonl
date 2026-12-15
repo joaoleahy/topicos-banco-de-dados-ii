@@ -1,0 +1,10 @@
+{"id": "s1641", "texto": "Partindo dessa premissa, podemos considerar o conhecimento especializado como uma subdivisão do conhecimento geral."}
+{"id": "s1642", "texto": "Numa amostragem de 762 redações, foram identificados pela ferramenta 3.255 desvios."}
+{"id": "s1643", "texto": "Apesar das coleções estarem rotuladas, essa informação só e utilizada na definição do numero de grupos que é passado para o algoritmo FCM."}
+{"id": "s1644", "texto": "Destacam-se as seguintes informações: (a) classe gramatical: PROP (nome próprio); (b) flexões: M/F (masculino/feminino), S/P (singular/plural); (c) função sintática: @SUBJ> (sujeito); (d) papel semântico: §AG (agente)."}
+{"id": "s1645", "texto": "São compostos sequencialmente por (i) filtros de caracteres opcionais, que substituem determinados caracteres por outros, (ii) exatamente um tokenizer, que produz uma lista de tokens a partir de uma cadeia de caracteres, e (iii) por filtros de tokens, também opcionais, que podem modificar a lista de tokens."}
+{"id": "s1646", "texto": "Como estamos tratando principalmente de texto, os tipos são “string” para todos os campos mostrados, exceto para “ANO”, tratado como inteiro."}
+{"id": "s1647", "texto": "O corpus e constituído de 52 textos, em que cada documento corresponde a um arquivo de texto com tamanho entre 10 Kbytes e 53 Kbytes (de 1.460 palavras a 7.793 palavras)."}
+{"id": "s1648", "texto": "Sendo o mais frequente, ele tera uma grande chance de corresponderá forma mais comum de sua escrita cujo significado tambem é mais usual."}
+{"id": "s1649", "texto": "Os elementos de frame secundários ou não essenciais consistem em elementos que podem ser encontrados na situação, mas não são obrigatórios: Taxa de Troca e Unidade."}
+{"id": "s1650", "texto": "Arquitetura utilizada para o normalizador"}

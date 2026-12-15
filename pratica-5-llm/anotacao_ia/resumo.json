@@ -1,0 +1,307 @@
+{
+  "modelo": "opencode-go/deepseek-v4.1-flash",
+  "modelo_rotulo": "DeepSeek V4.1 Flash 1214",
+  "anotadores": 10,
+  "tamanho_lote": 10,
+  "seed_embaralhamento": 42,
+  "total_sentencas": 1912,
+  "distribuicao_ia": {
+    "com_regra_732": {
+      "Estilo Acadêmico": {
+        "n": 474,
+        "percentual": 64.75
+      },
+      "Estilo Narrativo": {
+        "n": 123,
+        "percentual": 16.8
+      },
+      "Estilo Descritivo": {
+        "n": 135,
+        "percentual": 18.44
+      }
+    },
+    "sem_regra_1180": {
+      "Estilo Acadêmico": {
+        "n": 863,
+        "percentual": 73.14
+      },
+      "Estilo Narrativo": {
+        "n": 109,
+        "percentual": 9.24
+      },
+      "Estilo Descritivo": {
+        "n": 208,
+        "percentual": 17.63
+      }
+    },
+    "teste_110": {
+      "Estilo Acadêmico": {
+        "n": 72,
+        "percentual": 65.45
+      },
+      "Estilo Narrativo": {
+        "n": 20,
+        "percentual": 18.18
+      },
+      "Estilo Descritivo": {
+        "n": 18,
+        "percentual": 16.36
+      }
+    }
+  },
+  "concordancia_ia_regra": {
+    "com_regra_732": {
+      "n": 732,
+      "coincidentes": 487,
+      "concordancia_percentual": 66.53,
+      "kappa_cohen": 0.4341,
+      "matriz": {
+        "linhas": "regra",
+        "colunas": "ia",
+        "ordem": [
+          "Estilo Acadêmico",
+          "Estilo Narrativo",
+          "Estilo Descritivo"
+        ],
+        "valores": [
+          [
+            302,
+            12,
+            44
+          ],
+          [
+            8,
+            95,
+            1
+          ],
+          [
+            164,
+            16,
+            90
+          ]
+        ]
+      }
+    },
+    "teste_110": {
+      "n": 110,
+      "coincidentes": 72,
+      "concordancia_percentual": 65.45,
+      "kappa_cohen": 0.4172,
+      "matriz": {
+        "linhas": "regra",
+        "colunas": "ia",
+        "ordem": [
+          "Estilo Acadêmico",
+          "Estilo Narrativo",
+          "Estilo Descritivo"
+        ],
+        "valores": [
+          [
+            45,
+            4,
+            5
+          ],
+          [
+            0,
+            15,
+            1
+          ],
+          [
+            27,
+            1,
+            12
+          ]
+        ]
+      }
+    }
+  },
+  "duvidas": {
+    "total": 91,
+    "com_regra_732": 19,
+    "sem_regra_1180": 72,
+    "teste_110": 2
+  },
+  "por_anotador": {
+    "agente_01": {
+      "n": 200,
+      "duvidas": 3,
+      "distribuicao_ia": {
+        "Estilo Acadêmico": {
+          "n": 151,
+          "percentual": 75.5
+        },
+        "Estilo Narrativo": {
+          "n": 17,
+          "percentual": 8.5
+        },
+        "Estilo Descritivo": {
+          "n": 32,
+          "percentual": 16.0
+        }
+      }
+    },
+    "agente_02": {
+      "n": 200,
+      "duvidas": 35,
+      "distribuicao_ia": {
+        "Estilo Acadêmico": {
+          "n": 135,
+          "percentual": 67.5
+        },
+        "Estilo Narrativo": {
+          "n": 23,
+          "percentual": 11.5
+        },
+        "Estilo Descritivo": {
+          "n": 42,
+          "percentual": 21.0
+        }
+      }
+    },
+    "agente_03": {
+      "n": 190,
+      "duvidas": 1,
+      "distribuicao_ia": {
+        "Estilo Acadêmico": {
+          "n": 80,
+          "percentual": 42.11
+        },
+        "Estilo Narrativo": {
+          "n": 22,
+          "percentual": 11.58
+        },
+        "Estilo Descritivo": {
+          "n": 88,
+          "percentual": 46.32
+        }
+      }
+    },
+    "agente_04": {
+      "n": 190,
+      "duvidas": 14,
+      "distribuicao_ia": {
+        "Estilo Acadêmico": {
+          "n": 137,
+          "percentual": 72.11
+        },
+        "Estilo Narrativo": {
+          "n": 19,
+          "percentual": 10.0
+        },
+        "Estilo Descritivo": {
+          "n": 34,
+          "percentual": 17.89
+        }
+      }
+    },
+    "agente_05": {
+      "n": 190,
+      "duvidas": 17,
+      "distribuicao_ia": {
+        "Estilo Acadêmico": {
+          "n": 154,
+          "percentual": 81.05
+        },
+        "Estilo Narrativo": {
+          "n": 23,
+          "percentual": 12.11
+        },
+        "Estilo Descritivo": {
+          "n": 13,
+          "percentual": 6.84
+        }
+      }
+    },
+    "agente_06": {
+      "n": 190,
+      "duvidas": 0,
+      "distribuicao_ia": {
+        "Estilo Acadêmico": {
+          "n": 147,
+          "percentual": 77.37
+        },
+        "Estilo Narrativo": {
+          "n": 26,
+          "percentual": 13.68
+        },
+        "Estilo Descritivo": {
+          "n": 17,
+          "percentual": 8.95
+        }
+      }
+    },
+    "agente_07": {
+      "n": 190,
+      "duvidas": 12,
+      "distribuicao_ia": {
+        "Estilo Acadêmico": {
+          "n": 140,
+          "percentual": 73.68
+        },
+        "Estilo Narrativo": {
+          "n": 27,
+          "percentual": 14.21
+        },
+        "Estilo Descritivo": {
+          "n": 23,
+          "percentual": 12.11
+        }
+      }
+    },
+    "agente_08": {
+      "n": 190,
+      "duvidas": 3,
+      "distribuicao_ia": {
+        "Estilo Acadêmico": {
+          "n": 139,
+          "percentual": 73.16
+        },
+        "Estilo Narrativo": {
+          "n": 20,
+          "percentual": 10.53
+        },
+        "Estilo Descritivo": {
+          "n": 31,
+          "percentual": 16.32
+        }
+      }
+    },
+    "agente_09": {
+      "n": 190,
+      "duvidas": 0,
+      "distribuicao_ia": {
+        "Estilo Acadêmico": {
+          "n": 118,
+          "percentual": 62.11
+        },
+        "Estilo Narrativo": {
+          "n": 32,
+          "percentual": 16.84
+        },
+        "Estilo Descritivo": {
+          "n": 40,
+          "percentual": 21.05
+        }
+      }
+    },
+    "agente_10": {
+      "n": 182,
+      "duvidas": 6,
+      "distribuicao_ia": {
+        "Estilo Acadêmico": {
+          "n": 136,
+          "percentual": 74.73
+        },
+        "Estilo Narrativo": {
+          "n": 23,
+          "percentual": 12.64
+        },
+        "Estilo Descritivo": {
+          "n": 23,
+          "percentual": 12.64
+        }
+      }
+    }
+  },
+  "observacao": "Concordância entre duas fontes de rótulo; não é acurácia, pois nenhuma delas é gabarito."
+}

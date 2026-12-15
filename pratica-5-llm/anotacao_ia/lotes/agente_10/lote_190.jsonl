@@ -1,0 +1,10 @@
+{"id": "s1891", "texto": "Nesta fase, a validação dos especialistas também considerou a tradução dos excertos do original em inglês para o português; (4) preenchimento da ficha terminológica (v."}
+{"id": "s1892", "texto": "No entanto, não há muitos trabalhos que detalhem a implementação de uma funcionalidade como essa."}
+{"id": "s1893", "texto": "Determinação das Entidades Geológicas e suas Classes"}
+{"id": "s1894", "texto": "Em geral, a anotação é ad-hoc por não estar pautada em teorias linguísticas suficientemente abrangentes para explicar os distintos recursos que na linguagem humana constroem sentimentos."}
+{"id": "s1895", "texto": "Os estudos privilegiam o polo lexical do que pode ser teorizado como um contínuo, sendo o polo gramatical, sistemas que dizem respeito ao Modo, à Transitividade e ao Tema-Rema da oração."}
+{"id": "s1896", "texto": "Na seção seguinte descrevemos os corpora utilizados em nosso estudo."}
+{"id": "s1897", "texto": "Além das bases teóricas já mencionadas, a Terminologia também se ancora nos dados empíricos fornecidos pela Linguística de Corpus, uma vez que os corpora são considerados como fonte de seleção dos termos."}
+{"id": "s1898", "texto": "Logo, o trabalho apresentado aqui descreve o processo de anotação manual de entidades geológicas visando a construção do GeoCorpus para a tarefa de REN."}
+{"id": "s1899", "texto": "Em uma avaliação experimental, comparamos a análise semântica com base no conhecimento representado na FrameFOR com outros dois cenários - um que usou uma ferramenta tradicional baseada na pesquisa de palavras-chave e um segundo cenário que aplicou algoritmos de aprendizado de máquina para inferir se uma mensagem é relevante ou não."}
+{"id": "s1900", "texto": "Constituiu-se, assim, uma lista de 276 provérbios bastante usuais (nível 2) e outros 566 menos usuais mas ainda bem conhecidos da generalidade dos falantes (nível 1)."}

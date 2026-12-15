@@ -1,0 +1,557 @@
+{
+ "config": "igual a pratica 4 (lr 2e-5, lote 16, ate 6 epocas, paciencia 2, seed 42); epoca pela F1 macro de validacao",
+ "metricas": {
+  "bert_stil_regra": {
+   "regra": {
+    "acuracia": 0.7727272727272727,
+    "macro_f1": 0.7736694677871149,
+    "por_classe": {
+     "Estilo Acadêmico": {
+      "precision": 0.7586206896551724,
+      "recall": 0.8148148148148148,
+      "f1": 0.7857142857142857,
+      "suporte": 54
+     },
+     "Estilo Narrativo": {
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "suporte": 16
+     },
+     "Estilo Descritivo": {
+      "precision": 0.8928571428571429,
+      "recall": 0.625,
+      "f1": 0.7352941176470589,
+      "suporte": 40
+     }
+    },
+    "matriz_confusao": [
+     [
+      44,
+      7,
+      3
+     ],
+     [
+      0,
+      16,
+      0
+     ],
+     [
+      14,
+      1,
+      25
+     ]
+    ]
+   },
+   "ia": {
+    "acuracia": 0.7363636363636363,
+    "macro_f1": 0.7094963008006486,
+    "por_classe": {
+     "Estilo Acadêmico": {
+      "precision": 0.8793103448275862,
+      "recall": 0.7083333333333334,
+      "f1": 0.7846153846153847,
+      "suporte": 72
+     },
+     "Estilo Narrativo": {
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1": 0.9090909090909091,
+      "suporte": 20
+     },
+     "Estilo Descritivo": {
+      "precision": 0.35714285714285715,
+      "recall": 0.5555555555555556,
+      "f1": 0.43478260869565216,
+      "suporte": 18
+     }
+    },
+    "matriz_confusao": [
+     [
+      51,
+      3,
+      18
+     ],
+     [
+      0,
+      20,
+      0
+     ],
+     [
+      7,
+      1,
+      10
+     ]
+    ]
+   }
+  },
+  "bert_base_regra": {
+   "regra": {
+    "acuracia": 0.8363636363636363,
+    "macro_f1": 0.8352845061518153,
+    "por_classe": {
+     "Estilo Acadêmico": {
+      "precision": 0.8245614035087719,
+      "recall": 0.8703703703703703,
+      "f1": 0.8468468468468469,
+      "suporte": 54
+     },
+     "Estilo Narrativo": {
+      "precision": 0.7272727272727273,
+      "recall": 1.0,
+      "f1": 0.8421052631578948,
+      "suporte": 16
+     },
+     "Estilo Descritivo": {
+      "precision": 0.9354838709677419,
+      "recall": 0.725,
+      "f1": 0.8169014084507041,
+      "suporte": 40
+     }
+    },
+    "matriz_confusao": [
+     [
+      47,
+      5,
+      2
+     ],
+     [
+      0,
+      16,
+      0
+     ],
+     [
+      10,
+      1,
+      29
+     ]
+    ]
+   },
+   "ia": {
+    "acuracia": 0.7636363636363637,
+    "macro_f1": 0.7494594737119654,
+    "por_classe": {
+     "Estilo Acadêmico": {
+      "precision": 0.9122807017543859,
+      "recall": 0.7222222222222222,
+      "f1": 0.8062015503875969,
+      "suporte": 72
+     },
+     "Estilo Narrativo": {
+      "precision": 0.9090909090909091,
+      "recall": 1.0,
+      "f1": 0.9523809523809523,
+      "suporte": 20
+     },
+     "Estilo Descritivo": {
+      "precision": 0.3870967741935484,
+      "recall": 0.6666666666666666,
+      "f1": 0.4897959183673469,
+      "suporte": 18
+     }
+    },
+    "matriz_confusao": [
+     [
+      52,
+      1,
+      19
+     ],
+     [
+      0,
+      20,
+      0
+     ],
+     [
+      5,
+      1,
+      12
+     ]
+    ]
+   }
+  },
+  "repeticao_base_regra": {
+   "regra": {
+    "acuracia": 0.8363636363636363,
+    "macro_f1": 0.8352845061518153,
+    "por_classe": {
+     "Estilo Acadêmico": {
+      "precision": 0.8245614035087719,
+      "recall": 0.8703703703703703,
+      "f1": 0.8468468468468469,
+      "suporte": 54
+     },
+     "Estilo Narrativo": {
+      "precision": 0.7272727272727273,
+      "recall": 1.0,
+      "f1": 0.8421052631578948,
+      "suporte": 16
+     },
+     "Estilo Descritivo": {
+      "precision": 0.9354838709677419,
+      "recall": 0.725,
+      "f1": 0.8169014084507041,
+      "suporte": 40
+     }
+    },
+    "matriz_confusao": [
+     [
+      47,
+      5,
+      2
+     ],
+     [
+      0,
+      16,
+      0
+     ],
+     [
+      10,
+      1,
+      29
+     ]
+    ]
+   },
+   "ia": {
+    "acuracia": 0.7636363636363637,
+    "macro_f1": 0.7494594737119654,
+    "por_classe": {
+     "Estilo Acadêmico": {
+      "precision": 0.9122807017543859,
+      "recall": 0.7222222222222222,
+      "f1": 0.8062015503875969,
+      "suporte": 72
+     },
+     "Estilo Narrativo": {
+      "precision": 0.9090909090909091,
+      "recall": 1.0,
+      "f1": 0.9523809523809523,
+      "suporte": 20
+     },
+     "Estilo Descritivo": {
+      "precision": 0.3870967741935484,
+      "recall": 0.6666666666666666,
+      "f1": 0.4897959183673469,
+      "suporte": 18
+     }
+    },
+    "matriz_confusao": [
+     [
+      52,
+      1,
+      19
+     ],
+     [
+      0,
+      20,
+      0
+     ],
+     [
+      5,
+      1,
+      12
+     ]
+    ]
+   }
+  },
+  "bert_base_ia": {
+   "regra": {
+    "acuracia": 0.6090909090909091,
+    "macro_f1": 0.5632028108447151,
+    "por_classe": {
+     "Estilo Acadêmico": {
+      "precision": 0.5822784810126582,
+      "recall": 0.8518518518518519,
+      "f1": 0.6917293233082706,
+      "suporte": 54
+     },
+     "Estilo Narrativo": {
+      "precision": 0.64,
+      "recall": 1.0,
+      "f1": 0.7804878048780487,
+      "suporte": 16
+     },
+     "Estilo Descritivo": {
+      "precision": 0.8333333333333334,
+      "recall": 0.125,
+      "f1": 0.21739130434782608,
+      "suporte": 40
+     }
+    },
+    "matriz_confusao": [
+     [
+      46,
+      7,
+      1
+     ],
+     [
+      0,
+      16,
+      0
+     ],
+     [
+      33,
+      2,
+      5
+     ]
+    ]
+   },
+   "ia": {
+    "acuracia": 0.8363636363636363,
+    "macro_f1": 0.730990924699534,
+    "por_classe": {
+     "Estilo Acadêmico": {
+      "precision": 0.8481012658227848,
+      "recall": 0.9305555555555556,
+      "f1": 0.8874172185430463,
+      "suporte": 72
+     },
+     "Estilo Narrativo": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.888888888888889,
+      "suporte": 20
+     },
+     "Estilo Descritivo": {
+      "precision": 0.8333333333333334,
+      "recall": 0.2777777777777778,
+      "f1": 0.4166666666666667,
+      "suporte": 18
+     }
+    },
+    "matriz_confusao": [
+     [
+      67,
+      4,
+      1
+     ],
+     [
+      0,
+      20,
+      0
+     ],
+     [
+      12,
+      1,
+      5
+     ]
+    ]
+   }
+  },
+  "bert_stil_ia": {
+   "regra": {
+    "acuracia": 0.6454545454545455,
+    "macro_f1": 0.6409928476600241,
+    "por_classe": {
+     "Estilo Acadêmico": {
+      "precision": 0.6268656716417911,
+      "recall": 0.7777777777777778,
+      "f1": 0.694214876033058,
+      "suporte": 54
+     },
+     "Estilo Narrativo": {
+      "precision": 0.64,
+      "recall": 1.0,
+      "f1": 0.7804878048780487,
+      "suporte": 16
+     },
+     "Estilo Descritivo": {
+      "precision": 0.7222222222222222,
+      "recall": 0.325,
+      "f1": 0.44827586206896547,
+      "suporte": 40
+     }
+    },
+    "matriz_confusao": [
+     [
+      42,
+      7,
+      5
+     ],
+     [
+      0,
+      16,
+      0
+     ],
+     [
+      25,
+      2,
+      13
+     ]
+    ]
+   },
+   "ia": {
+    "acuracia": 0.8363636363636363,
+    "macro_f1": 0.7925659472422063,
+    "por_classe": {
+     "Estilo Acadêmico": {
+      "precision": 0.9104477611940298,
+      "recall": 0.8472222222222222,
+      "f1": 0.8776978417266188,
+      "suporte": 72
+     },
+     "Estilo Narrativo": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.888888888888889,
+      "suporte": 20
+     },
+     "Estilo Descritivo": {
+      "precision": 0.6111111111111112,
+      "recall": 0.6111111111111112,
+      "f1": 0.6111111111111112,
+      "suporte": 18
+     }
+    },
+    "matriz_confusao": [
+     [
+      61,
+      4,
+      7
+     ],
+     [
+      0,
+      20,
+      0
+     ],
+     [
+      6,
+      1,
+      11
+     ]
+    ]
+   }
+  }
+ },
+ "historico": {
+  "repeticao_base_regra": {
+   "historico": [
+    {
+     "epoca": 1,
+     "loss_treino": 0.9716543441395081,
+     "loss_validacao": 0.8526784214404745,
+     "acuracia_val": 0.6146788990825688,
+     "macro_f1_val": 0.4374350986500519
+    },
+    {
+     "epoca": 2,
+     "loss_treino": 0.6966920742514537,
+     "loss_validacao": 0.5441906845897709,
+     "acuracia_val": 0.8073394495412844,
+     "macro_f1_val": 0.805998976424326
+    },
+    {
+     "epoca": 3,
+     "loss_treino": 0.35640168607554473,
+     "loss_validacao": 0.4608797534890131,
+     "acuracia_val": 0.8348623853211009,
+     "macro_f1_val": 0.8240503218831391
+    },
+    {
+     "epoca": 4,
+     "loss_treino": 0.14801921400642767,
+     "loss_validacao": 0.48555121728039663,
+     "acuracia_val": 0.8440366972477065,
+     "macro_f1_val": 0.8413500080166747
+    },
+    {
+     "epoca": 5,
+     "loss_treino": 0.053344522831602056,
+     "loss_validacao": 0.608064299603121,
+     "acuracia_val": 0.8348623853211009,
+     "macro_f1_val": 0.8266801560919208
+    },
+    {
+     "epoca": 6,
+     "loss_treino": 0.019133552896189295,
+     "loss_validacao": 0.6872721235139654,
+     "acuracia_val": 0.8532110091743119,
+     "macro_f1_val": 0.8439846949854363
+    }
+   ],
+   "melhor_epoca": 6,
+   "melhor_macro_f1": 0.8439846949854363
+  },
+  "bert_base_ia": {
+   "historico": [
+    {
+     "epoca": 1,
+     "loss_treino": 0.8809711024542766,
+     "loss_validacao": 0.8368808042018785,
+     "acuracia_val": 0.5871559633027523,
+     "macro_f1_val": 0.2789473684210526
+    },
+    {
+     "epoca": 2,
+     "loss_treino": 0.5641865961500543,
+     "loss_validacao": 0.5698337543995009,
+     "acuracia_val": 0.7614678899082569,
+     "macro_f1_val": 0.6463188918361332
+    },
+    {
+     "epoca": 3,
+     "loss_treino": 0.3579972156452389,
+     "loss_validacao": 0.39652018563463054,
+     "acuracia_val": 0.8715596330275229,
+     "macro_f1_val": 0.8639008745391724
+    },
+    {
+     "epoca": 4,
+     "loss_treino": 0.223483747746396,
+     "loss_validacao": 0.5413972820163867,
+     "acuracia_val": 0.8256880733944955,
+     "macro_f1_val": 0.79588944229232
+    },
+    {
+     "epoca": 5,
+     "loss_treino": 0.10897781081555763,
+     "loss_validacao": 0.6979335480531969,
+     "acuracia_val": 0.8165137614678899,
+     "macro_f1_val": 0.7733334634743086
+    }
+   ],
+   "melhor_epoca": 3,
+   "melhor_macro_f1": 0.8639008745391724
+  },
+  "bert_stil_ia": {
+   "historico": [
+    {
+     "epoca": 1,
+     "loss_treino": 0.8603708761477331,
+     "loss_validacao": 0.7571791410446167,
+     "acuracia_val": 0.5871559633027523,
+     "macro_f1_val": 0.2789473684210526
+    },
+    {
+     "epoca": 2,
+     "loss_treino": 0.4654359939357458,
+     "loss_validacao": 0.4373927778060283,
+     "acuracia_val": 0.8348623853211009,
+     "macro_f1_val": 0.8032967032967032
+    },
+    {
+     "epoca": 3,
+     "loss_treino": 0.24334218507708863,
+     "loss_validacao": 0.4499011936537716,
+     "acuracia_val": 0.8256880733944955,
+     "macro_f1_val": 0.8296752136752136
+    },
+    {
+     "epoca": 4,
+     "loss_treino": 0.14480273194473098,
+     "loss_validacao": 0.7354128820086838,
+     "acuracia_val": 0.8440366972477065,
+     "macro_f1_val": 0.817352272028531
+    },
+    {
+     "epoca": 5,
+     "loss_treino": 0.060938413620728556,
+     "loss_validacao": 0.915087982960934,
+     "acuracia_val": 0.8348623853211009,
+     "macro_f1_val": 0.8032967032967032
+    }
+   ],
+   "melhor_epoca": 3,
+   "melhor_macro_f1": 0.8296752136752136
+  }
+ }
+}

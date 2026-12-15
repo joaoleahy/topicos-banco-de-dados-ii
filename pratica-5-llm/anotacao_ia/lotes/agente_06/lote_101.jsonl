@@ -1,0 +1,10 @@
+{"id": "s1001", "texto": "Por isso, tivemos que criar um corpus paralelo que atendesse as necessidades de nosso estudo."}
+{"id": "s1002", "texto": "Quanto às respostas, são geradas duas: uma resposta curta e outra completa (a própria sentença de entrada)."}
+{"id": "s1003", "texto": "Desse modo, enriquecemos as duas bases de dados em questão e contribuimos na construção de recursos linguísticos que podem ser utilizados em diferentes aplicações didáticas e no Processamento de Língua Natural (PLN)."}
+{"id": "s1004", "texto": "Dessa intersecção, 99 sentidos verbais não constam na WordNet."}
+{"id": "s1005", "texto": "Essas informações são subjetivas e são sujeitas a alterações."}
+{"id": "s1006", "texto": "A aplicação deste tipo de transdutores ao corpus permitiu identificar corretamente 25 ocorrências (Figura 2), que representam 14 unidades paremiológicas diferentes, sem quaisquer resultados espúrios, isto é, todas as ocorrências encontradas eram efetivamente provérbios."}
+{"id": "s1007", "texto": "Apesar do modelo utilizado diferir do word2vec, pois o primeiro e baseado na contagem de elementos e o segundo é um modelo de linguagem neural, e possível observar nos experimentos de, o desempenho do Glove em capturar a semantica das palavras."}
+{"id": "s1008", "texto": "Uma dificuldade adicional diz respeito à identificação de emoções predominantes, quando há palavras associadas a emoções contraditórias."}
+{"id": "s1009", "texto": "Trechos ocultos são representados por “…” e “:”."}
+{"id": "s1010", "texto": "Utilizando-se mais atributos da representação (o tamanho relativo e os 5 últimos caracteres isolados, além do atributo anterior), produziu-se uma acurácia de 88,9% (uma melhoria de 2,7% em relação ao resultado anterior), com 107 regras aprendidas."}

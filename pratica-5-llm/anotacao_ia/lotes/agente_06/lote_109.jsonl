@@ -1,0 +1,10 @@
+{"id": "s1081", "texto": "O catálogo de pleonasmo é uma lista de expressões redundantes, como “Cego dos olhos”, “Regra geral”, “Fato verídico”, entre outras."}
+{"id": "s1082", "texto": "Com base no estudo realizado, observam-se trabalhos na literatura utilizando apenas recursos probabilísticos ou então heurísticos para avaliação da similaridade entre sentenças."}
+{"id": "s1083", "texto": "No passo 3 sao aplicadas operações para preparação do corpus como entrada para o MEV, o qual obtem os word embeddings e armazena-os no formato Comma Separated Values (CSV) no servidor (passo 4)."}
+{"id": "s1084", "texto": "Por fim, o esquema de peso escolhido foi o tf-idf, devido a sua capacidade de reduzir a importancia de termos que são muito comuns na coleção e tamb em devido aos bons resultados alcançados com esse esquema no agrupamento de textos."}
+{"id": "s1085", "texto": "O portlet apenas exibe o glossário, mas pode ser desenvolvido para agregar outras funcionalidades e viabilizar novas formas de interação."}
+{"id": "s1086", "texto": "Alem disso, póde-se atestar a superioridade dos conceitos latentes obtidos com as tecnicas LSA e NMF, provavelmente devidoã capacidade de lidarem com sinónimos e termos polissemicos."}
+{"id": "s1087", "texto": "Como próximo passo dessa pesquisa, vislumbra-se o desenvolvimento de uma interface web de fácil acesso e uso que, (i) além de manter um catálogo dos topônimos e seus gentílicos, (ii) permita a geração de possíveis gentílicos a partir de novos topônimos apresentados, utilizando-se o algoritmo produzido e as regras de aprendizado de máquina identificadas."}
+{"id": "s1088", "texto": "Os cenarios definidos para a avaliação foram:"}
+{"id": "s1089", "texto": "Espera-se que, quando há ambiguidade, a sentença tenha mais de uma análise."}
+{"id": "s1090", "texto": "Essa abordagem conhecida como SVD truncada permite que X seja transformada em uma nova matriz termos-documentos X de rank k."}

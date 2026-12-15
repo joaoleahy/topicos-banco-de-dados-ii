@@ -1,0 +1,10 @@
+{"id": "s0061", "texto": "O presente trabalho tem como objetivo classificar em validas e inválidas através de algoritmos de aprendizado de maquina as relações extraídas a partir de sentenças escritas em linguagem natural."}
+{"id": "s0062", "texto": "No caso do papel semântico AG, por exemplo, é verificado se o verbo está na voz ativa ou passiva, para então definir se será utilizado quem ou por quem."}
+{"id": "s0063", "texto": "Mensagens Mensagens Métrica identificadas identificadas CENÁRIO (qtd) corretamente P% R% F1% (qtd) Naïve Bayes Balanceado 77 50 65 56 60 J48 Balanceado 17 10 59 11 19 Random Tree Balanceado 83 48 58 54 56 SMO Balanceado 55 50 91 56 69 RESUMO DOS RESULTADOS CENÁRIO 1 (média) 304 34 27 56 27 CENÁRIO 2 (SMO balanceado) 55 50915669 CENÁRIO 3 (média) 187 72 60 8763"}
+{"id": "s0064", "texto": "O mesmo acontece com o lema “participação”, que aparece catorze vezes, como mostra a tabela 2:"}
+{"id": "s0065", "texto": "SE os 3 últimos caracteres do topônimo forem aba, ENTÃO a classe é - ano"}
+{"id": "s0066", "texto": "Esses FEs, estão unificados aos CEs, que se licenciam pelas construções de Sintagma Nominal e Sintagma Verbal com Complemento."}
+{"id": "s0067", "texto": "Neste trabalho, o domínio em foco é o da Geologia, em que as ENs de interesse sao as Entidades Geológicas (EG)."}
+{"id": "s0068", "texto": "A FrameNet Brasil (doravante FN-Br) é a contraparte brasileira da Berkeley FrameNet e compreende dois recursos principais: o Lexicon e o Constructicon."}
+{"id": "s0069", "texto": "Neste software, não há funcionalidades avançadas disponíveis como correção gramatical, extração de radical, agrupamento de palavras, entre outros."}
+{"id": "s0070", "texto": "Já entre os secundários, destacam-se Parentesco (filho.n, avô.n, irmão.n), Pessoas_por_idade (criança.n, idoso.a), Custo (caro.a, barato.a), Foco_no_estímulo (lindo.a, majestoso.a), entre outros."}

@@ -1,0 +1,10 @@
+{"id": "s0641", "texto": "A tarefa de RTE busca identificar se um dado texto pode ser inferido de outro."}
+{"id": "s0642", "texto": "No entanto, primeiro foi necessário anotar manualmente várias situações em que isso ocorreu."}
+{"id": "s0643", "texto": "A partir dessa proposta metodológica, nesta seção, será apresentada uma análise exemplar para o Português."}
+{"id": "s0644", "texto": "Tal modelo pode ser representado através de um grafo, conforme ilustra a Figura 4."}
+{"id": "s0645", "texto": "A partir de (CETENFOLHA-500) foram extraídas 904 triplas relacionais utilizando uma ferramenta baseada em uma adaptação do ReVerb para Portugu es do Brasil."}
+{"id": "s0646", "texto": "Essa etapa e necessária tanto para o treinamento do normalizador quanto para o seu uso."}
+{"id": "s0647", "texto": "Por padrão entende-se como o formato mais adequado para uma determinada aplicação."}
+{"id": "s0648", "texto": "No Cenario 1 foi obtido f-measure de 0,706, e o melhor cenario com adição de feature semântica foi a variação do CENARIO 3 (Sint + PATH), que resultou f-measure de 0,710."}
+{"id": "s0649", "texto": "Em um primeiro estágio, é reunido o conjunto de frames evocados nos comentários."}
+{"id": "s0650", "texto": "No trabalho de são criadas metricas com word embeddings e Inverse Document Frequency (IDF) para utilização no algoritmo SVM e tamb em em uma rede siamesa (Siamese Networks) de."}

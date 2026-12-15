@@ -1,0 +1,10 @@
+{"id": "s1391", "texto": "Nessa etapa pode ser usado um analisador morfologico para detectar números e datas, bem como para reconhecer termos compostos e nomes proprios."}
+{"id": "s1392", "texto": "Os resultados obtidos com o uso desse índice variam entre."}
+{"id": "s1393", "texto": "Os gentílicos resultantes são retornados/exibidos pelo passo 10."}
+{"id": "s1394", "texto": "Existem poucas ferramentas disponíveis na língua portuguesa para a detecção de desvios de linguagem."}
+{"id": "s1395", "texto": "Pode ser incluído tambem algum processamento de natureza semântica para desambiguação de sentido."}
+{"id": "s1396", "texto": "Quando a etapa 3 sinaliza positivamente, pula-se para o passo 5, que prevê a geração de variações do gentílico com o sufixo identificado no passo 1 e também com o sufixo -ense."}
+{"id": "s1397", "texto": "Um aspecto relevante a considerar na derivação sufixal é o fato de o sufixo determinar a categoria gramatical da palavra resultante."}
+{"id": "s1398", "texto": "Os frames do m.knob incluem tanto eventos e entidades específicos do turismo, quanto outros de domínio geral, uma vez que ambos são necessários para o entendimento dos comentários dos turistas sobre as atrações."}
+{"id": "s1399", "texto": "A lista contendo todos os municípios bem como sua forma gentílica correspondente foi obtida a partir do site3 oficial do IBGE em 2014."}
+{"id": "s1400", "texto": "As Unidades Lexicais (ULs), que são pareamentos entre lemas e frames, possuem cada uma um significado específico e evocam o frame em que estão modeladas."}

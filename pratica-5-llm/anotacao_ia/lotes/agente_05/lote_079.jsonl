@@ -1,0 +1,10 @@
+{"id": "s0781", "texto": "Nesta seção e apresentado o processo de anotação das EG contidas nos textos do GeoCorpus, o qual segue as mesmas etapas de REN: identificar as EG e apos, classificá-las em uma das classes geologicas descritas na seção 2.1."}
+{"id": "s0782", "texto": "Assim, são apresentadas apenas as definições dos termos que estão contidos nos documentos exibidos na página corrente dos resultados."}
+{"id": "s0783", "texto": "Para isso, definimos três cenários de avaliação:"}
+{"id": "s0784", "texto": "SENÃO SE o antepenúltimo caractere do topônimo for ‘ n ’ e o último caractere for ‘ e ’, ENTÃO a classe é - ino"}
+{"id": "s0785", "texto": "Por exemplo, no trecho da sentença: “a respeito do rico acervo paleontologico das formações Brejo Santo, Crato e Romualdo”, o anotador identificou tres EG (“Brejo Santo”, “Crato” e “Romualdo”) para a classe Unidade Estratigráfica e nao incluiu a palavra “formações”, a qual se refereãs três EG."}
+{"id": "s0786", "texto": "A maior parte das melhores estruturas fuzzy foram encontrados em um espaço vetorial com apenas k = 2 dimensoes, como mostra a"}
+{"id": "s0787", "texto": "Isso tem ocorrido de forma satisfatória."}
+{"id": "s0788", "texto": "Portanto, um valor 1 significa que as frases sao iguais e 0, totalmente diferentes;"}
+{"id": "s0789", "texto": "O TextRunner utilizava como metodo de classificação das extrações realizadas o Naıve Bayes, tendo como base de treino exemplos gerados a partir do Penn Tree Bank."}
+{"id": "s0790", "texto": "Logo, pelo contexto, o lema “participação” está ligado a homicídio."}

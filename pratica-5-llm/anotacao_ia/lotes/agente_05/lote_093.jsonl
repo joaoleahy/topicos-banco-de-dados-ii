@@ -1,0 +1,10 @@
+{"id": "s0921", "texto": "Dessa forma, os signos filhos da construção são criados considerando seus aspectos formais, enquanto a informação semântica é atribuída através da unificação da construção com um frame."}
+{"id": "s0922", "texto": "No entanto, algumas anotações não dão conta dos outros sentidos dos verbos, ou apresentam erro, o que é passível de acontecer na anotação automática, principalmente em um corpus desse porte."}
+{"id": "s0923", "texto": "Esse alinhamento pode ser ’um-para-um’ (correspondência direta entre palavras do texto nao normalizado com as do normalizado), ’nulo-para-um’ (a palavra nao normalizada não tem influ encia no texto e e descartada) ou ’muitos-para-um’ (uma sequencia de termos-uma expressão-na versão não normalizada corresponde ao significado de uma unica palavra da versão normalizada)."}
+{"id": "s0924", "texto": "O texto foi anotado por um geologo e o tempo total, estimado pelo anotador, foi de noventa minutos."}
+{"id": "s0925", "texto": "A base de testes que usamos consistia de 3000 entidades anotadas, mas a classe de “Entailment” representava 24% do total das instancias."}
+{"id": "s0926", "texto": "Em relação à natureza e aos exemplos dos frames evocados a partir dos comentários dos usuários, entre os frames que se referiam a interesses primários, destacam-se Locais_por_uso (com ULs como museu.n, igreja.n e praça.n) e Locais_naturais (praia.n e vale.n)."}
+{"id": "s0927", "texto": "Exemplos: Formação Irati, Formação Abrolhos, Javari, Tapajos, Curuá, Arari, Fazendinha, etc."}
+{"id": "s0928", "texto": "Anotações lexicográfica e construcional na FrameNet Brasil"}
+{"id": "s0929", "texto": "Na tentativa de traçarmos uma metodologia, iniciamos a análise com o verbo confessar, por acreditarmos que tradicionalmente, até por seu uso em contexto religioso, é acompanhado por um argumento negativo, como “crimes” ou “pecados”."}
+{"id": "s0930", "texto": "Em, procurou-se determinar a disponibilidade lexical dos provérbios, isto é, quais são os mais usuais em português europeu."}

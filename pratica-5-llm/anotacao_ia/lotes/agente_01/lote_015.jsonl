@@ -1,0 +1,10 @@
+{"id": "s0141", "texto": "No entanto, há uma dificuldade para determinarmos como encontrar a prosódia semântica dos verbos que introduzem um complemento oracional como colocação."}
+{"id": "s0142", "texto": "O verbo ‘fazer’ pode estar presente em uma construção como verbo-suporte, por exemplo em: Ana fez um convite a Maria, em que há uma construção verbal relacionada (Ana convidou Maria)."}
+{"id": "s0143", "texto": "O sistema de propoe uma abordagem híbrida, tambem para o ingles, que utiliza o sistema ReVerb para extrair relações verbais na forma relacao (objeto₁, objeto₂) de cada frase do par T/H."}
+{"id": "s0144", "texto": "A colocação estatística de duas palavras que ocorrem com frequência juntas são chamadas bigrams, e assim por diante."}
+{"id": "s0145", "texto": "Para implementar este componente, dois tipos precisam ser criados no índice utilizado, um para o glossário, em que os termos são indexados e suas definições armazenadas, e outro para as publicações, que inclui um campo que identifica os termos do glossário presentes nas publicações."}
+{"id": "s0146", "texto": "Logo, podem ocorrer falhas quando as frases nao possuem termos comuns devidoã diversidade do vocabulário."}
+{"id": "s0147", "texto": "Para modelar a tarefa em questão como um problema de aprendizado de máquina, cada topônimo foi considerado uma instância de aprendizado e caracterizado por um conjunto de oito atributos, a saber:"}
+{"id": "s0148", "texto": "A UL jogador.n, mais genérica, foi modelada no frame mais genérico de Atletas, a partir do qual foi herdado Atletas_por_esporte."}
+{"id": "s0149", "texto": "Na sequencia, o processo de anotação do corpus geol ogico, bem como a ferramenta de anotação utilizada sao detalhados na seção 4."}
+{"id": "s0150", "texto": "Os procedimentos adotados para a coleta, análise e desenvolvimento da solução estão divididos em duas partes: (i) construção dos catálogos e (ii) aplicação das técnicas."}

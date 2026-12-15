@@ -1,0 +1,197 @@
+[
+  {
+    "config": {
+      "seed": 42,
+      "epocas": 5,
+      "paciencia": 2,
+      "batch_size": 8,
+      "weight_decay": 0.0,
+      "max_tokens": 512,
+      "learning_rate": 1e-05
+    },
+    "classe_modelo": "Qwen3_5ForCausalLM",
+    "tipos_pesos": [
+      "torch.float32"
+    ],
+    "autocast": "bfloat16",
+    "historico": [
+      {
+        "epoca": 0,
+        "loss_treino": null,
+        "loss_validacao": 0.24351228051981727
+      },
+      {
+        "epoca": 1,
+        "loss_treino": 0.20172316054455364,
+        "loss_validacao": 0.1072847517663157,
+        "segundos": 150.91528248786926
+      },
+      {
+        "epoca": 2,
+        "loss_treino": 0.12432924828921946,
+        "loss_validacao": 0.12306213321594092,
+        "segundos": 34.055914640426636
+      },
+      {
+        "epoca": 3,
+        "loss_treino": 0.07112982667458709,
+        "loss_validacao": 0.1633560551310909,
+        "segundos": 33.68820595741272
+      }
+    ],
+    "melhor_epoca": 1,
+    "melhor_loss_validacao": 0.1072847517663157,
+    "parametros_treinaveis": 1881825088,
+    "parametros_totais": 1881825088,
+    "tensores_sem_gradiente": [],
+    "segundos_treino": 275.4623486995697,
+    "segundos_gravacao_checkpoints": 3.9488425254821777,
+    "pico_gpu_alocado_bytes": 40531759616,
+    "pico_gpu_reservado_bytes": 46242201600,
+    "gpu": "NVIDIA L40S",
+    "gpu_total_bytes": 47719186432,
+    "versoes": {
+      "torch": "2.15.0+cu132",
+      "transformers": "5.27.0"
+    },
+    "segundos_funcao": 326.09917736053467
+  },
+  {
+    "config": {
+      "seed": 42,
+      "epocas": 5,
+      "paciencia": 2,
+      "batch_size": 8,
+      "weight_decay": 0.0,
+      "max_tokens": 512,
+      "learning_rate": 2e-05
+    },
+    "classe_modelo": "Qwen3_5ForCausalLM",
+    "tipos_pesos": [
+      "torch.float32"
+    ],
+    "autocast": "bfloat16",
+    "historico": [
+      {
+        "epoca": 0,
+        "loss_treino": null,
+        "loss_validacao": 0.24351228051981727
+      },
+      {
+        "epoca": 1,
+        "loss_treino": 0.22246574750886514,
+        "loss_validacao": 0.2619758146730336,
+        "segundos": 150.93426966667175
+      },
+      {
+        "epoca": 2,
+        "loss_treino": 0.17110142888358007,
+        "loss_validacao": 0.154169173728857,
+        "segundos": 33.42474722862244
+      },
+      {
+        "epoca": 3,
+        "loss_treino": 0.1015340512457232,
+        "loss_validacao": 0.14075857532125982,
+        "segundos": 33.39491605758667
+      },
+      {
+        "epoca": 4,
+        "loss_treino": 0.048853072523902835,
+        "loss_validacao": 0.12780766098123447,
+        "segundos": 33.476322412490845
+      },
+      {
+        "epoca": 5,
+        "loss_treino": 0.0024284839717263543,
+        "loss_validacao": 0.20196837250017513,
+        "segundos": 33.487281799316406
+      }
+    ],
+    "melhor_epoca": 4,
+    "melhor_loss_validacao": 0.12780766098123447,
+    "parametros_treinaveis": 1881825088,
+    "parametros_totais": 1881825088,
+    "tensores_sem_gradiente": [],
+    "segundos_treino": 424.55267572402954,
+    "segundos_gravacao_checkpoints": 15.750839948654175,
+    "pico_gpu_alocado_bytes": 40531759616,
+    "pico_gpu_reservado_bytes": 46242201600,
+    "gpu": "NVIDIA L40S",
+    "gpu_total_bytes": 47719186432,
+    "versoes": {
+      "torch": "2.15.0+cu132",
+      "transformers": "5.27.0"
+    },
+    "segundos_funcao": 491.5693111419678
+  },
+  {
+    "config": {
+      "seed": 42,
+      "epocas": 5,
+      "paciencia": 2,
+      "batch_size": 8,
+      "weight_decay": 0.0,
+      "max_tokens": 512,
+      "learning_rate": 5e-05
+    },
+    "classe_modelo": "Qwen3_5ForCausalLM",
+    "tipos_pesos": [
+      "torch.float32"
+    ],
+    "autocast": "bfloat16",
+    "historico": [
+      {
+        "epoca": 0,
+        "loss_treino": null,
+        "loss_validacao": 0.24351228051981727
+      },
+      {
+        "epoca": 1,
+        "loss_treino": 0.35174546020392045,
+        "loss_validacao": 0.5779355285311496,
+        "segundos": 153.43589854240417
+      },
+      {
+        "epoca": 2,
+        "loss_treino": 0.24560647452106843,
+        "loss_validacao": 0.1936812528988698,
+        "segundos": 34.04662585258484
+      },
+      {
+        "epoca": 3,
+        "loss_treino": 0.18983594808870782,
+        "loss_validacao": 0.12769946948319047,
+        "segundos": 33.73772096633911
+      },
+      {
+        "epoca": 4,
+        "loss_treino": 0.08969232456695933,
+        "loss_validacao": 0.10003785552274617,
+        "segundos": 33.88200926780701
+      },
+      {
+        "epoca": 5,
+        "loss_treino": 0.03279830547345717,
+        "loss_validacao": 0.14767258894385346,
+        "segundos": 33.92312836647034
+      }
+    ],
+    "melhor_epoca": 4,
+    "melhor_loss_validacao": 0.10003785552274617,
+    "parametros_treinaveis": 1881825088,
+    "parametros_totais": 1881825088,
+    "tensores_sem_gradiente": [],
+    "segundos_treino": 427.629723072052,
+    "segundos_gravacao_checkpoints": 14.882113456726074,
+    "pico_gpu_alocado_bytes": 40531759616,
+    "pico_gpu_reservado_bytes": 46242201600,
+    "gpu": "NVIDIA L40S",
+    "gpu_total_bytes": 47719186432,
+    "versoes": {
+      "torch": "2.15.0+cu132",
+      "transformers": "5.27.0"
+    },
+    "segundos_funcao": 492.74599957466125
+  }
+]

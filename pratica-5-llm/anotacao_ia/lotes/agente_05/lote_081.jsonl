@@ -1,0 +1,10 @@
+{"id": "s0801", "texto": "Ao final, todos os atributos gerados foram combinados em tres técnicas de regressão linear para mensurar a similaridade entre as sentenças."}
+{"id": "s0802", "texto": "A Figura 1 apresenta a sentença O cabo da panela quebrou anotada tanto construcionalmente, para a construção Ergativa, quanto lexicograficamente, para a UL verbal quebrar."}
+{"id": "s0803", "texto": "Apesar da limitação quanto ao tipo de sentença e papéis semânticos tratados, o uso desses permitiu gerar perguntas e respostas de textos de qualquer área de conhecimento."}
+{"id": "s0804", "texto": "A Tabela 2 apresenta, para cada smartphone, o número de mensagens existentes, o número de mensagens relevantes identificadas pelo perito, o crime inicialmente investigado e os possíveis crimes identificados pela leitura das mensagens."}
+{"id": "s0805", "texto": "Com essas relações extraídas, ocorre um mapeamento com a base de conhecimento Yago"}
+{"id": "s0806", "texto": "Porem, os resultadosóbtidos foram superiores aos de para portugues do Brasil quandoôbservado apenas o EQM e proximos aos de mesmo sem uma análise sintatica ou reconhecimento de entidades nomeadas."}
+{"id": "s0807", "texto": "Embora estudos anteriores com LSA e NMF demonstrem que, de maneira geral, os resultados melhoram à medida que a quantidade de dimensoes aumenta, até alcançarem um resultado otimo geralmente em torno de algumas centenas de dimensóes, nossos experimentos com agrupamento fuzzy mostram um comportamento contrario."}
+{"id": "s0808", "texto": "No pré-processamento, o algoritmo transforma nos corpora todas as palavras para minúscula e realiza a remoção dos acentos."}
+{"id": "s0809", "texto": "Após o verbo, pode ou não haver palavras, desde que não sejam iguais a verbo ([pos!=\"V\"])."}
+{"id": "s0810", "texto": "No caso do tipo “glossario”, o campo “TERMO” deve utilizar analisadores apropriados para indexação e busca de maneira que se mantenha o termo completo em apenas um token."}

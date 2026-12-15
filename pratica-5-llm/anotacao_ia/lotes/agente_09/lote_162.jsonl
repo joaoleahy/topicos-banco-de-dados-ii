@@ -1,0 +1,10 @@
+{"id": "s1611", "texto": "É comum o uso de um conjunto de regras de substituição que vão transformando palavras ’desconhecidas’ (Out-of-Vocabulary- OOV) em suas formas padroes correspondentes."}
+{"id": "s1612", "texto": "Em exemplos como “ele confessou que não gostou do prêmio” ou “confessou ainda que ali não havia milagres”, os lemas “prêmio” e “milagres” têm polaridades positivas."}
+{"id": "s1613", "texto": "A partir dos exemplos citados, percebemos que muitas vezes a prosódia semântica é fruto de uma composição, na qual a polaridade de uma palavra contagia as outras, de acordo com as combinações feitas pelo narrador."}
+{"id": "s1614", "texto": "Já o campo “DEFINICAO” não é indexado porque não oferecemos buscas diretamente no glossário."}
+{"id": "s1615", "texto": "A ferramenta word2vec 4 foi utilizada para o calculo dos vetores."}
+{"id": "s1616", "texto": "Uma vez que essas sentenças são agramaticais em PB e nossa minigramática não as analisa, o resultado do teste negativo também é satisfatório."}
+{"id": "s1617", "texto": "A segunda pressupõe que a estrutura-f de uma sentença não contenha nenhuma relação argumental não exigida pelo PRED."}
+{"id": "s1618", "texto": "A situação da CAC em relação à Ergativa é exatamente aquela prevista neste princípio."}
+{"id": "s1619", "texto": "Nesta seção descrevemos um estudo de caso com o objetivo de validar o processo de anotação e a ferramenta IdENGeo."}
+{"id": "s1620", "texto": "A partir da definição do frame, sentenças contendo as ULs que o evocam, nesse caso, aportar.v, chegar.v entre outras, podem ser anotadas e o produto dessa anotação gera padrões de valência nos quais cada UL pode se instanciar."}

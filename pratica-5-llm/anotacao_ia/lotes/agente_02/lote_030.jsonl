@@ -1,0 +1,10 @@
+{"id": "s0291", "texto": "Quanto maior a especificação, maior a chance de a palavra encontrada ser um termo do domínio em análise."}
+{"id": "s0292", "texto": "O Corpus da Folha de Sao Paulo foi utilizado como fonte de dados."}
+{"id": "s0293", "texto": "Nesse cenário, foram aprendidas 114 regras, sendo a mais produtiva (a primeira do conjunto) a seguinte regra: SE os 3 últimos caracteres do topônimo forem lis, ENTÃO a classe é - ano."}
+{"id": "s0294", "texto": "Destaca-se que a adequada identificação e classificação de ENs sob domínios específicos como o de Geologia, representa um grande desafio aos pesquisadores de PLN."}
+{"id": "s0295", "texto": "Independente de as palavras terem um sentido mais ou menos negociável, de acordo com o senso comum (“doença” é negativa, “alegria” é positiva), as linhas de concordância de todas as entradas foram acessadas, de modo que aquela polaridade pudesse ser confirmada ou alterada."}
+{"id": "s0296", "texto": "Muitos guias de viagem podem auxiliar trazendo informações sobre os locais, como chegar, o que fazer ou até mesmo a temperatura em determinada época do ano."}
+{"id": "s0297", "texto": "Neste artigo, em especial, nosso interesse concentra-se nos gentílicos formados a partir de topônimos unigramas, cerca de 52% da lista do IBGE, que são aqueles constituídos apenas por uma palavra, tais como Palmas, Uberlândia e Valinhos."}
+{"id": "s0298", "texto": "De acordo com, a normalização de texto pode variar conforme: o genero do texto de entrada; o formato desejado de saída; o proposito da normalização, e o m etodo utilizado para executar essa tarefa."}
+{"id": "s0299", "texto": "Como ilustração, o Quadro 2 mostra como seria a representação do topônimo Piracicaba (cujo gentílico é piracicabano ) como uma instância para aprendizado de máquina."}
+{"id": "s0300", "texto": "Corpus Computer-BR O corpus Computer-BR e do domínio de Tecnologia e foi utilizado para otimizar (tuning) o normalizador."}

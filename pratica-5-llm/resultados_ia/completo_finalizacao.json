@@ -1,0 +1,22 @@
+{
+  "config": {
+    "seed": 42,
+    "epocas": 5,
+    "paciencia": 2,
+    "batch_size": 8,
+    "weight_decay": 0.0,
+    "max_tokens": 512,
+    "learning_rate": 5e-05
+  },
+  "loss_validacao_fp32_autocast": 0.10074556873088794,
+  "loss_validacao_bf16": 0.09982421948620072,
+  "bytes": {
+    "/dados/modelos/qwen35-2b-estilo-lora": 67333569,
+    "/dados/modelos/qwen35-2b-estilo": 3783692481,
+    "/dados/gguf/qwen35-2b-estilo-q8_0.gguf": 2012010208,
+    "/dados/modelos/qwen35-2b-estilo-completo-ia-fp32": 7547342336,
+    "/dados/modelos/qwen35-2b-estilo-completo-ia": 3783692480,
+    "/dados/gguf/qwen35-2b-estilo-completo-ia-q8_0.gguf": 2012010240
+  },
+  "segundos_funcao": 59.25916910171509
+}

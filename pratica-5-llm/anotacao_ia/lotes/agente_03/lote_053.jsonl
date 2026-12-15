@@ -1,0 +1,10 @@
+{"id": "s0521", "texto": "Implementamos a solução do vencedor desse workshop com as features sintáticas adicionando combinações de semânticas-nossa feature de teste para este trabalho."}
+{"id": "s0522", "texto": "Esse estudo inicial sugere que o banco de dados do m.knob tenha cobertura suficiente de interesses turísticos primários e secundários para apoiar a extração das informações semânticas necessárias para o sistema de categorização proposto."}
+{"id": "s0523", "texto": "A base de dados, no domínio do Turismo, incluindo frames genéricos com relações aos frames do mesmo domínio, conta com aproximadamente 52 frames e 425 unidades lexicais previamente modeladas conforme se pode conferir em Torrent et."}
+{"id": "s0524", "texto": "Uma vez que o recurso foi gerado, ocorre a etapa de pre processamento (passo 5) do conjunto de dados para reduzir a esparcidade da"}
+{"id": "s0525", "texto": "A complexidade da aplicação desenvolvida está no processamento do texto de entrada para gerar automaticamente as perguntas e as respostas e, em seguida, criar a base de"}
+{"id": "s0526", "texto": "Destas 15 ocorrências, 7 correspondem a provérbios (6 unidades paremiológicas diferentes) que não tinham sido capturados pelos métodos anteriores."}
+{"id": "s0527", "texto": "A Figura 2 detalha a etapa de pré-processamento."}
+{"id": "s0528", "texto": "Isso confirma a capacidade de ambos LSA e NMF em descobrirem conceitos semanticos intrínsecos nos dados que descrevem melhor as características dos mesmos do que os atributos iniciais TFIDF, inclusive no contexto de organização flexível desses documentos."}
+{"id": "s0529", "texto": "O índice de concordância entre anotadores tende a ser baixo, o que retarda a criação de um sistema automático eficaz para a Análise de Sentimentos."}
+{"id": "s0530", "texto": "Subsequentemente, utilizou-se a ferramenta FrameNet Brasil WebTool 3.0 para armazenar esses modelos na base de dados da FrameNet Brasil, na forma de construções."}

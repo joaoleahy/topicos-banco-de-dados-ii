@@ -1,0 +1,913 @@
+{
+  "modelos": [
+    "sem_ajuste",
+    "lora_regra",
+    "lora_ia",
+    "completo_regra",
+    "completo_ia"
+  ],
+  "n_teste": 110,
+  "celulas": {
+    "sem_ajuste|regra": {
+      "concordancia": 0.5181818181818182,
+      "macro_f1": 0.32732732732732733,
+      "por_classe": {
+        "Estilo Acadêmico": {
+          "precision": 0.5106382978723404,
+          "recall": 0.8888888888888888,
+          "f1": 0.6486486486486487,
+          "suporte": 54
+        },
+        "Estilo Narrativo": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "suporte": 16
+        },
+        "Estilo Descritivo": {
+          "precision": 0.6428571428571429,
+          "recall": 0.225,
+          "f1": 0.33333333333333337,
+          "suporte": 40
+        }
+      },
+      "matriz_confusao": [
+        [
+          48,
+          0,
+          5
+        ],
+        [
+          15,
+          0,
+          0
+        ],
+        [
+          31,
+          0,
+          9
+        ]
+      ],
+      "invalidas": 2,
+      "acertos": 57,
+      "kappa": 0.09808168316831682,
+      "ic95_concordancia": [
+        0.42727272727272725,
+        0.6090909090909091
+      ],
+      "ic95_macro_f1": [
+        0.25842793257653934,
+        0.3934070700498807
+      ]
+    },
+    "sem_ajuste|ia": {
+      "concordancia": 0.6272727272727273,
+      "macro_f1": 0.3780120481927711,
+      "por_classe": {
+        "Estilo Acadêmico": {
+          "precision": 0.6702127659574468,
+          "recall": 0.875,
+          "f1": 0.7590361445783133,
+          "suporte": 72
+        },
+        "Estilo Narrativo": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "suporte": 20
+        },
+        "Estilo Descritivo": {
+          "precision": 0.42857142857142855,
+          "recall": 0.3333333333333333,
+          "f1": 0.375,
+          "suporte": 18
+        }
+      },
+      "matriz_confusao": [
+        [
+          63,
+          0,
+          8
+        ],
+        [
+          19,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          6
+        ]
+      ],
+      "invalidas": 2,
+      "acertos": 69,
+      "kappa": 0.11220472440944887,
+      "ic95_concordancia": [
+        0.5363636363636364,
+        0.7181818181818181
+      ],
+      "ic95_macro_f1": [
+        0.29219498450267684,
+        0.45360945360945365
+      ]
+    },
+    "lora_regra|regra": {
+      "concordancia": 0.8454545454545455,
+      "macro_f1": 0.8302591128678086,
+      "por_classe": {
+        "Estilo Acadêmico": {
+          "precision": 0.819672131147541,
+          "recall": 0.9259259259259259,
+          "f1": 0.8695652173913043,
+          "suporte": 54
+        },
+        "Estilo Narrativo": {
+          "precision": 0.7647058823529411,
+          "recall": 0.8125,
+          "f1": 0.787878787878788,
+          "suporte": 16
+        },
+        "Estilo Descritivo": {
+          "precision": 0.9375,
+          "recall": 0.75,
+          "f1": 0.8333333333333334,
+          "suporte": 40
+        }
+      },
+      "matriz_confusao": [
+        [
+          50,
+          4,
+          0
+        ],
+        [
+          1,
+          13,
+          2
+        ],
+        [
+          10,
+          0,
+          30
+        ]
+      ],
+      "invalidas": 0,
+      "acertos": 93,
+      "kappa": 0.7422111938240971,
+      "ic95_concordancia": [
+        0.7727272727272727,
+        0.9090909090909091
+      ],
+      "ic95_macro_f1": [
+        0.7414906126339883,
+        0.9008013263332412
+      ]
+    },
+    "lora_regra|ia": {
+      "concordancia": 0.7181818181818181,
+      "macro_f1": 0.6826010973379395,
+      "por_classe": {
+        "Estilo Acadêmico": {
+          "precision": 0.8688524590163934,
+          "recall": 0.7361111111111112,
+          "f1": 0.7969924812030076,
+          "suporte": 72
+        },
+        "Estilo Narrativo": {
+          "precision": 0.8823529411764706,
+          "recall": 0.75,
+          "f1": 0.8108108108108107,
+          "suporte": 20
+        },
+        "Estilo Descritivo": {
+          "precision": 0.34375,
+          "recall": 0.6111111111111112,
+          "f1": 0.44000000000000006,
+          "suporte": 18
+        }
+      },
+      "matriz_confusao": [
+        [
+          53,
+          1,
+          18
+        ],
+        [
+          2,
+          15,
+          3
+        ],
+        [
+          6,
+          1,
+          11
+        ]
+      ],
+      "invalidas": 0,
+      "acertos": 79,
+      "kappa": 0.4979387514723203,
+      "ic95_concordancia": [
+        0.6272727272727273,
+        0.8
+      ],
+      "ic95_macro_f1": [
+        0.5859173126614987,
+        0.7685721953837895
+      ]
+    },
+    "lora_ia|regra": {
+      "concordancia": 0.6090909090909091,
+      "macro_f1": 0.5703200308463466,
+      "por_classe": {
+        "Estilo Acadêmico": {
+          "precision": 0.5822784810126582,
+          "recall": 0.8518518518518519,
+          "f1": 0.6917293233082706,
+          "suporte": 54
+        },
+        "Estilo Narrativo": {
+          "precision": 0.6521739130434783,
+          "recall": 0.9375,
+          "f1": 0.7692307692307693,
+          "suporte": 16
+        },
+        "Estilo Descritivo": {
+          "precision": 0.75,
+          "recall": 0.15,
+          "f1": 0.24999999999999997,
+          "suporte": 40
+        }
+      },
+      "matriz_confusao": [
+        [
+          46,
+          7,
+          1
+        ],
+        [
+          0,
+          15,
+          1
+        ],
+        [
+          33,
+          1,
+          6
+        ]
+      ],
+      "invalidas": 0,
+      "acertos": 67,
+      "kappa": 0.3380912398544641,
+      "ic95_concordancia": [
+        0.5181818181818182,
+        0.7
+      ],
+      "ic95_macro_f1": [
+        0.47568850902184234,
+        0.6553283082881239
+      ]
+    },
+    "lora_ia|ia": {
+      "concordancia": 0.8636363636363636,
+      "macro_f1": 0.7897854494189008,
+      "por_classe": {
+        "Estilo Acadêmico": {
+          "precision": 0.8607594936708861,
+          "recall": 0.9444444444444444,
+          "f1": 0.9006622516556292,
+          "suporte": 72
+        },
+        "Estilo Narrativo": {
+          "precision": 0.8695652173913043,
+          "recall": 1.0,
+          "f1": 0.9302325581395349,
+          "suporte": 20
+        },
+        "Estilo Descritivo": {
+          "precision": 0.875,
+          "recall": 0.3888888888888889,
+          "f1": 0.5384615384615385,
+          "suporte": 18
+        }
+      },
+      "matriz_confusao": [
+        [
+          68,
+          3,
+          1
+        ],
+        [
+          0,
+          20,
+          0
+        ],
+        [
+          11,
+          0,
+          7
+        ]
+      ],
+      "invalidas": 0,
+      "acertos": 95,
+      "kappa": 0.7159090909090909,
+      "ic95_concordancia": [
+        0.8,
+        0.9272727272727272
+      ],
+      "ic95_macro_f1": [
+        0.6875913486380748,
+        0.8737499367426146
+      ]
+    },
+    "completo_regra|regra": {
+      "concordancia": 0.8545454545454545,
+      "macro_f1": 0.8504611330698287,
+      "por_classe": {
+        "Estilo Acadêmico": {
+          "precision": 0.819672131147541,
+          "recall": 0.9259259259259259,
+          "f1": 0.8695652173913043,
+          "suporte": 54
+        },
+        "Estilo Narrativo": {
+          "precision": 0.8235294117647058,
+          "recall": 0.875,
+          "f1": 0.8484848484848485,
+          "suporte": 16
+        },
+        "Estilo Descritivo": {
+          "precision": 0.9375,
+          "recall": 0.75,
+          "f1": 0.8333333333333334,
+          "suporte": 40
+        }
+      },
+      "matriz_confusao": [
+        [
+          50,
+          3,
+          1
+        ],
+        [
+          1,
+          14,
+          1
+        ],
+        [
+          10,
+          0,
+          30
+        ]
+      ],
+      "invalidas": 0,
+      "acertos": 94,
+      "kappa": 0.7573752412462089,
+      "ic95_concordancia": [
+        0.7818181818181819,
+        0.9181818181818182
+      ],
+      "ic95_macro_f1": [
+        0.7716468590831917,
+        0.9167701863354036
+      ]
+    },
+    "completo_regra|ia": {
+      "concordancia": 0.6909090909090909,
+      "macro_f1": 0.6722481880376617,
+      "por_classe": {
+        "Estilo Acadêmico": {
+          "precision": 0.819672131147541,
+          "recall": 0.6944444444444444,
+          "f1": 0.7518796992481204,
+          "suporte": 72
+        },
+        "Estilo Narrativo": {
+          "precision": 0.9411764705882353,
+          "recall": 0.8,
+          "f1": 0.8648648648648648,
+          "suporte": 20
+        },
+        "Estilo Descritivo": {
+          "precision": 0.3125,
+          "recall": 0.5555555555555556,
+          "f1": 0.39999999999999997,
+          "suporte": 18
+        }
+      },
+      "matriz_confusao": [
+        [
+          50,
+          1,
+          21
+        ],
+        [
+          3,
+          16,
+          1
+        ],
+        [
+          8,
+          0,
+          10
+        ]
+      ],
+      "invalidas": 0,
+      "acertos": 76,
+      "kappa": 0.44935217903415786,
+      "ic95_concordancia": [
+        0.6,
+        0.7727272727272727
+      ],
+      "ic95_macro_f1": [
+        0.5803833973243848,
+        0.7544598397921628
+      ]
+    },
+    "completo_ia|regra": {
+      "concordancia": 0.6545454545454545,
+      "macro_f1": 0.6544123157556285,
+      "por_classe": {
+        "Estilo Acadêmico": {
+          "precision": 0.6231884057971014,
+          "recall": 0.7962962962962963,
+          "f1": 0.6991869918699186,
+          "suporte": 54
+        },
+        "Estilo Narrativo": {
+          "precision": 0.6818181818181818,
+          "recall": 0.9375,
+          "f1": 0.7894736842105263,
+          "suporte": 16
+        },
+        "Estilo Descritivo": {
+          "precision": 0.7368421052631579,
+          "recall": 0.35,
+          "f1": 0.47457627118644063,
+          "suporte": 40
+        }
+      },
+      "matriz_confusao": [
+        [
+          43,
+          6,
+          5
+        ],
+        [
+          1,
+          15,
+          0
+        ],
+        [
+          25,
+          1,
+          14
+        ]
+      ],
+      "invalidas": 0,
+      "acertos": 72,
+      "kappa": 0.424400991462407,
+      "ic95_concordancia": [
+        0.5636363636363636,
+        0.7454545454545455
+      ],
+      "ic95_macro_f1": [
+        0.5589225589225589,
+        0.7392712550607287
+      ]
+    },
+    "completo_ia|ia": {
+      "concordancia": 0.8363636363636363,
+      "macro_f1": 0.7929297078233248,
+      "por_classe": {
+        "Estilo Acadêmico": {
+          "precision": 0.8985507246376812,
+          "recall": 0.8611111111111112,
+          "f1": 0.8794326241134751,
+          "suporte": 72
+        },
+        "Estilo Narrativo": {
+          "precision": 0.8636363636363636,
+          "recall": 0.95,
+          "f1": 0.9047619047619048,
+          "suporte": 20
+        },
+        "Estilo Descritivo": {
+          "precision": 0.5789473684210527,
+          "recall": 0.6111111111111112,
+          "f1": 0.5945945945945946,
+          "suporte": 18
+        }
+      },
+      "matriz_confusao": [
+        [
+          62,
+          2,
+          8
+        ],
+        [
+          1,
+          19,
+          0
+        ],
+        [
+          6,
+          1,
+          11
+        ]
+      ],
+      "invalidas": 0,
+      "acertos": 92,
+      "kappa": 0.6881889763779527,
+      "ic95_concordancia": [
+        0.7636363636363637,
+        0.9
+      ],
+      "ic95_macro_f1": [
+        0.6970121381886089,
+        0.8705185185185185
+      ]
+    }
+  },
+  "referencias": {
+    "majoritaria|regra": {
+      "classe": "Estilo Acadêmico",
+      "concordancia": 0.4909090909090909,
+      "macro_f1": 0.2195121951219512
+    },
+    "majoritaria|ia": {
+      "classe": "Estilo Acadêmico",
+      "concordancia": 0.6545454545454545,
+      "macro_f1": 0.26373626373626374
+    },
+    "regra_x_ia": {
+      "iguais": 72,
+      "concordancia": 0.6545454545454545,
+      "macro_f1": 0.6538040503557745,
+      "kappa": 0.41717791411042937
+    }
+  },
+  "testes_pareados": [
+    {
+      "comparacao": "lora_regra|regra × lora_ia|ia",
+      "ambos": 80,
+      "so_primeiro": 13,
+      "so_segundo": 15,
+      "nenhum": 2,
+      "mcnemar_exato_p": 0.8505540192127228,
+      "diferenca": -0.01818181818181818,
+      "ic95_diferenca": [
+        -0.10909090909090909,
+        0.07272727272727272
+      ]
+    },
+    {
+      "comparacao": "completo_regra|regra × completo_ia|ia",
+      "ambos": 82,
+      "so_primeiro": 12,
+      "so_segundo": 10,
+      "nenhum": 6,
+      "mcnemar_exato_p": 0.8318119049072266,
+      "diferenca": 0.01818181818181818,
+      "ic95_diferenca": [
+        -0.06363636363636363,
+        0.1
+      ]
+    },
+    {
+      "comparacao": "lora_ia|ia × sem_ajuste|ia",
+      "ambos": 63,
+      "so_primeiro": 32,
+      "so_segundo": 6,
+      "nenhum": 9,
+      "mcnemar_exato_p": 2.4342560209333897e-05,
+      "diferenca": 0.23636363636363636,
+      "ic95_diferenca": [
+        0.13636363636363635,
+        0.33636363636363636
+      ]
+    },
+    {
+      "comparacao": "completo_ia|ia × sem_ajuste|ia",
+      "ambos": 58,
+      "so_primeiro": 34,
+      "so_segundo": 11,
+      "nenhum": 7,
+      "mcnemar_exato_p": 0.0008240823595997426,
+      "diferenca": 0.20909090909090908,
+      "ic95_diferenca": [
+        0.09090909090909091,
+        0.3181818181818182
+      ]
+    },
+    {
+      "comparacao": "lora_ia|ia × completo_ia|ia",
+      "ambos": 85,
+      "so_primeiro": 10,
+      "so_segundo": 7,
+      "nenhum": 8,
+      "mcnemar_exato_p": 0.629058837890625,
+      "diferenca": 0.02727272727272727,
+      "ic95_diferenca": [
+        -0.045454545454545456,
+        0.1
+      ]
+    },
+    {
+      "comparacao": "lora_ia|ia × lora_regra|ia",
+      "ambos": 71,
+      "so_primeiro": 24,
+      "so_segundo": 8,
+      "nenhum": 7,
+      "mcnemar_exato_p": 0.0070003666914999485,
+      "diferenca": 0.14545454545454545,
+      "ic95_diferenca": [
+        0.045454545454545456,
+        0.24545454545454545
+      ]
+    },
+    {
+      "comparacao": "completo_ia|ia × completo_regra|ia",
+      "ambos": 69,
+      "so_primeiro": 23,
+      "so_segundo": 7,
+      "nenhum": 11,
+      "mcnemar_exato_p": 0.005222879350185394,
+      "diferenca": 0.14545454545454545,
+      "ic95_diferenca": [
+        0.05454545454545454,
+        0.23636363636363636
+      ]
+    },
+    {
+      "comparacao": "lora_ia|ia × majoritaria|ia",
+      "ambos": 68,
+      "so_primeiro": 27,
+      "so_segundo": 4,
+      "nenhum": 11,
+      "mcnemar_exato_p": 3.39532271027565e-05,
+      "diferenca": 0.20909090909090908,
+      "ic95_diferenca": [
+        0.11818181818181818,
+        0.3
+      ]
+    },
+    {
+      "comparacao": "completo_ia|ia × majoritaria|ia",
+      "ambos": 62,
+      "so_primeiro": 30,
+      "so_segundo": 10,
+      "nenhum": 8,
+      "mcnemar_exato_p": 0.0022214337732293643,
+      "diferenca": 0.18181818181818182,
+      "ic95_diferenca": [
+        0.07272727272727272,
+        0.2909090909090909
+      ]
+    }
+  ],
+  "discordancias": {
+    "n": 38,
+    "seguiu": {
+      "sem_ajuste": {
+        "regra": 12,
+        "ia": 24,
+        "nenhum": 2
+      },
+      "lora_regra": {
+        "regra": 26,
+        "ia": 12,
+        "nenhum": 0
+      },
+      "lora_ia": {
+        "regra": 5,
+        "ia": 33,
+        "nenhum": 0
+      },
+      "completo_regra": {
+        "regra": 28,
+        "ia": 10,
+        "nenhum": 0
+      },
+      "completo_ia": {
+        "regra": 9,
+        "ia": 29,
+        "nenhum": 0
+      }
+    },
+    "ia_nao_academico": {
+      "n": 11,
+      "seguiu": {
+        "sem_ajuste": {
+          "regra": 9,
+          "ia": 0,
+          "nenhum": 2
+        },
+        "lora_regra": {
+          "regra": 8,
+          "ia": 3,
+          "nenhum": 0
+        },
+        "lora_ia": {
+          "regra": 5,
+          "ia": 6,
+          "nenhum": 0
+        },
+        "completo_regra": {
+          "regra": 8,
+          "ia": 3,
+          "nenhum": 0
+        },
+        "completo_ia": {
+          "regra": 4,
+          "ia": 7,
+          "nenhum": 0
+        }
+      }
+    },
+    "por_par_regra_ia": {
+      "Descritivo → Acadêmico": {
+        "n": 27,
+        "seguiu": {
+          "sem_ajuste": {
+            "regra": 3,
+            "ia": 24,
+            "nenhum": 0
+          },
+          "lora_regra": {
+            "regra": 18,
+            "ia": 9,
+            "nenhum": 0
+          },
+          "lora_ia": {
+            "regra": 0,
+            "ia": 27,
+            "nenhum": 0
+          },
+          "completo_regra": {
+            "regra": 20,
+            "ia": 7,
+            "nenhum": 0
+          },
+          "completo_ia": {
+            "regra": 5,
+            "ia": 22,
+            "nenhum": 0
+          }
+        }
+      },
+      "Acadêmico → Descritivo": {
+        "n": 5,
+        "seguiu": {
+          "sem_ajuste": {
+            "regra": 5,
+            "ia": 0,
+            "nenhum": 0
+          },
+          "lora_regra": {
+            "regra": 5,
+            "ia": 0,
+            "nenhum": 0
+          },
+          "lora_ia": {
+            "regra": 5,
+            "ia": 0,
+            "nenhum": 0
+          },
+          "completo_regra": {
+            "regra": 5,
+            "ia": 0,
+            "nenhum": 0
+          },
+          "completo_ia": {
+            "regra": 3,
+            "ia": 2,
+            "nenhum": 0
+          }
+        }
+      },
+      "Acadêmico → Narrativo": {
+        "n": 4,
+        "seguiu": {
+          "sem_ajuste": {
+            "regra": 4,
+            "ia": 0,
+            "nenhum": 0
+          },
+          "lora_regra": {
+            "regra": 1,
+            "ia": 3,
+            "nenhum": 0
+          },
+          "lora_ia": {
+            "regra": 0,
+            "ia": 4,
+            "nenhum": 0
+          },
+          "completo_regra": {
+            "regra": 2,
+            "ia": 2,
+            "nenhum": 0
+          },
+          "completo_ia": {
+            "regra": 0,
+            "ia": 4,
+            "nenhum": 0
+          }
+        }
+      },
+      "Descritivo → Narrativo": {
+        "n": 1,
+        "seguiu": {
+          "sem_ajuste": {
+            "regra": 0,
+            "ia": 0,
+            "nenhum": 1
+          },
+          "lora_regra": {
+            "regra": 1,
+            "ia": 0,
+            "nenhum": 0
+          },
+          "lora_ia": {
+            "regra": 0,
+            "ia": 1,
+            "nenhum": 0
+          },
+          "completo_regra": {
+            "regra": 1,
+            "ia": 0,
+            "nenhum": 0
+          },
+          "completo_ia": {
+            "regra": 0,
+            "ia": 1,
+            "nenhum": 0
+          }
+        }
+      },
+      "Narrativo → Descritivo": {
+        "n": 1,
+        "seguiu": {
+          "sem_ajuste": {
+            "regra": 0,
+            "ia": 0,
+            "nenhum": 1
+          },
+          "lora_regra": {
+            "regra": 1,
+            "ia": 0,
+            "nenhum": 0
+          },
+          "lora_ia": {
+            "regra": 0,
+            "ia": 1,
+            "nenhum": 0
+          },
+          "completo_regra": {
+            "regra": 0,
+            "ia": 1,
+            "nenhum": 0
+          },
+          "completo_ia": {
+            "regra": 1,
+            "ia": 0,
+            "nenhum": 0
+          }
+        }
+      }
+    }
+  },
+  "distribuicao_predicoes": {
+    "sem_ajuste": {
+      "inválida": 2,
+      "Acadêmico": 94,
+      "Descritivo": 14
+    },
+    "lora_regra": {
+      "Acadêmico": 61,
+      "Narrativo": 17,
+      "Descritivo": 32
+    },
+    "lora_ia": {
+      "Acadêmico": 79,
+      "Narrativo": 23,
+      "Descritivo": 8
+    },
+    "completo_regra": {
+      "Acadêmico": 61,
+      "Narrativo": 17,
+      "Descritivo": 32
+    },
+    "completo_ia": {
+      "Acadêmico": 69,
+      "Narrativo": 22,
+      "Descritivo": 19
+    }
+  },
+  "bootstrap": {
+    "reamostras": 10000,
+    "seed": 42,
+    "metodo": "percentil, pareado por sentença"
+  }
+}

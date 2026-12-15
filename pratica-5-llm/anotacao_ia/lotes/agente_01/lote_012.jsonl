@@ -1,0 +1,10 @@
+{"id": "s0111", "texto": "Essa abordagem e dita não-supervisionada visto que nenhuma informação acerca de rótulos dos dados e utilizada."}
+{"id": "s0112", "texto": "Se for encontrada uma resposta correspondente à mensagem (ou pergunta), a mesma será retornada, caso contrário, será informado que o chatterbot não possui conhecimento sobre a mensagem (ou pergunta) inserida."}
+{"id": "s0113", "texto": "A primeira etapa consiste na reorganização do conjunto de dados presente na Figura 1, onde S = sentença, E1 e E2 sao os sintagmas nominais e Y e a coluna contendo o resultado da analise manual (1 = válido e 2 = inválido)."}
+{"id": "s0114", "texto": "Tal metodologia prevê a existência de um analisador que extrairá a informação semântica dos comentários e a traduzirá em um cluster de frames."}
+{"id": "s0115", "texto": "Além disso, os documentos são publicados predominantemente em língua portuguesa, enquanto o glossário foi baseado em um córpus formado por textos e termos em inglês, com posterior tradução dos termos para português."}
+{"id": "s0116", "texto": "A unificação mapeia as correspondências semânticas da construção e de seus signos-filhos."}
+{"id": "s0117", "texto": "Para identificar repetição exagerada, foram gerados unigramas que verificam a ocorrência mais de duas vezes de palavras (excluídos pronomes, artigos e preposições) na mesma sentença ou em sentenças próximas."}
+{"id": "s0118", "texto": "Através dos padrões de valência apresentados pelas ULs e a frequência de ocorrência em corpus específico, criaram-se os frames e estabeleceram-se frames filhos com certas especificidades."}
+{"id": "s0119", "texto": "Desse modo, ao invés da análise de 674 construções verbais do espanhol da base de dados ADESSE, passou-se a analisar 693 lexemas verbais."}
+{"id": "s0120", "texto": "Assim, a FN-Br realiza tanto anotações lexicográficas, quanto construcionais."}

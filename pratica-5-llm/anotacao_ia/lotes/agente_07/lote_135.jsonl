@@ -1,0 +1,10 @@
+{"id": "s1341", "texto": "Respeitando as abordagens teórico-metodológicas das bases de dados ADESSE e ViPEr, assim como suas motivações e objetivos, realizamos a análise comparativa dos verbos de espaço do espanhol com os verbos locativos do português."}
+{"id": "s1342", "texto": "Quando no sistema de recuperação de informação o usuário seleciona uma publicação para ver seus detalhes, o controlador do portlet de glossário obtém os termos presentes na publicação e, posteriormente, as definições destes termos."}
+{"id": "s1343", "texto": "Seria uma possível solução achar uma fórmula que excluísse complementos oracionais da busca do corpus?"}
+{"id": "s1344", "texto": "No entanto, a presença da negação, em “não gostou” e “não havia”, faz com que a frase tenha um efeito ruim, na medida em que não ter ou não gostar de uma coisa considerada boa é negativo."}
+{"id": "s1345", "texto": "Em alguns casos, o agente da construção pode ser apagado e isso ocasiona a exclusão da preposição do complemento da construção conversa (Maria fez uma injustiça com Ana/Ana sofreu uma injustiça)."}
+{"id": "s1346", "texto": "Nesse contexto, o objetivo do presente artigo é apresentar a descrição e a modelagem linguístico-computacional das construções interrogativas QU- em PB de modo a viabilizar e sustentar o desenvolvimento de um chatbot para o aplicativo web m.knob."}
+{"id": "s1347", "texto": "Como exemplo, tem-se o frame IDADE, que identifica quando há no texto menção de idade, ou o frame COR, que identifica a cor mencionada em uma conversa."}
+{"id": "s1348", "texto": "No Espanhol, foram 16697 termos, também distribuídos nas diversas classes mencionadas acima."}
+{"id": "s1349", "texto": "Inicialmente, na fase de pre-processamento, os textos sao tokenizados e t em sua tipografia normalizada (Truecasing) pelo Moses."}
+{"id": "s1350", "texto": "Para acharmos os complementos dos verbos, montamos a seguinte fórmula de busca:"}

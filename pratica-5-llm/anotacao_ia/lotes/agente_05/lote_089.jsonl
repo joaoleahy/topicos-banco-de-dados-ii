@@ -1,0 +1,10 @@
+{"id": "s0881", "texto": "Argumentamos que, para a análise forense, é de grande importância que uma ferramenta de análise de texto forense recupere o máximo possível de mensagens relevantes, aumentando a confiabilidade do perito forense de que poucas ou nenhuma mensagem relevante tenha sido deixada de fora."}
+{"id": "s0882", "texto": "Ambos os recursos encontram-se interligados, na medida em que tanto o Lexicon como o Constructicon foram desenhados para lidar com todos os traços linguísticos relevantes para a identificação de um frame e de uma construção."}
+{"id": "s0883", "texto": "Possui 340 expressões com base na obra de, complementadas por pesquisa na Internet."}
+{"id": "s0884", "texto": "Em seguida, serão examinadas as construções conversas, com foco especial naquelas cuja construção standard é feita com Vsup fazer."}
+{"id": "s0885", "texto": "Tecnica No presente trabalho foi utilizado o algoritmo GloVe⁹ para modelagem do espaço de vetores e obtenção dos word embeddings, devido a disponibilidade da tecnica word2vec para a linguagem R¹⁰."}
+{"id": "s0886", "texto": "Infelizmente, nao tivemos a colaboração esperada no processo de normalização."}
+{"id": "s0887", "texto": "Nele foi usada a ferramenta Moses², sendo que o alinhamento do texto foi realizada pela ferramenta GIZA++ 3 e o modelo de linguagem gerada pela ferramenta SRILM⁴."}
+{"id": "s0888", "texto": "Acreditamos que o questionamento acima leva a realizar escolhas importantes para se obter uma organização e recuperação flexível dos documentos bem sucedidas."}
+{"id": "s0889", "texto": "Com base na implementação de, adaptamos nossa minigramática do PB para analisar, entre outras, sentenças como: a fada é amável, o corajoso cavaleiro chega, a fada é esperada por um cavaleiro, o cavaleiro crê ver a fada e a fada pergunta ao cavaleiro se a rainha quer que a dama saiba que o anão é mau."}
+{"id": "s0890", "texto": "Percebe-se então que há pouco uso de palavras-chave pelas perícias no Brasil, e não há uma padronização nas palavras utilizadas entre os estados."}

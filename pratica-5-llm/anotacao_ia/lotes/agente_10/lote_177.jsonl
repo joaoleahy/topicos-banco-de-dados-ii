@@ -1,0 +1,10 @@
+{"id": "s1761", "texto": "E o terceiro motivo, por ter como base o glossário dos verbos de elocução, que está descrito na Gramateca, mantendo um mesmo ambiente de pesquisa, pois acreditamos que pode trazer consistência ao trabalho."}
+{"id": "s1762", "texto": "Também fornecemos detalhes de sua implementação, que envolve o uso de portlets para a interface de usuário e de analisadores textuais personalizados que identificam termos do glossário durante a fase"}
+{"id": "s1763", "texto": "No banco de dados, houve várias conversas entre um adulto que fingia ser uma criança e predadores sexuais, que posteriormente foram condenados usando essa conversa como evidência."}
+{"id": "s1764", "texto": "Ressalta-se que usamos a WordNet apenas como referência e não como fonte de informação, ou seja, não consideramos todas as entradas léxicas e distinções de sentidos da WordNet, já que são muito granulares."}
+{"id": "s1765", "texto": "Sendo assim, para analisar a prosódia semântica dos verbos do dizer, fez-se necessária a escolha do corpus de análise."}
+{"id": "s1766", "texto": "No exemplo, utilizamos os mesmos relacionados na Figura 5 e adicionamos “GLOSSARIO”."}
+{"id": "s1767", "texto": "Dos 693 verbos da análise contrastiva ADESSE/ViPEr, 258 são cognatos, apresentando forma e sentido idênticos ou muito similares nas duas línguas."}
+{"id": "s1768", "texto": "Observa-se que boa parte dos metodos atuais para esta tarefa são baseados prioritariamente na similaridade entre as palavras, representando as sentenças de modo simplificado, como um vetor de termos."}
+{"id": "s1769", "texto": "Apresentamos a ferramenta de anotação e um experimento inicial sobre a tarefa."}
+{"id": "s1770", "texto": "Para novas formas de escrita, basta treinar o normalizador novamente."}

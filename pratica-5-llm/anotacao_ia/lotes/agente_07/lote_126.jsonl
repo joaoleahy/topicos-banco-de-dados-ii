@@ -1,0 +1,10 @@
+{"id": "s1251", "texto": "Usamos validação cruzada k-fold, onde k=10, portanto foram executadas 10 configurações diferentes de conjuntos de treino e teste em nosso normalizador."}
+{"id": "s1252", "texto": "A Seção 3 descreve brevemente o algoritmo de agrupamento fuzzy mais conhecido e escolhido para realizar as investigações aqui apresentadas, o Fuzzy C-Means (FCM), bem como os índices utilizados para avaliar os resultados."}
+{"id": "s1253", "texto": "A partir das recomendações, o usuário poderá acessar mais detalhes sobre os locais sugeridos, como mapas, horários, site oficial, descrição, assim como avaliar o nível da recomendação."}
+{"id": "s1254", "texto": "Na figura 1, exemplificamos a estrutura-c:"}
+{"id": "s1255", "texto": "Como corpus de análise foi o escolhido o CHAVE, que é constituído por textos de jornais."}
+{"id": "s1256", "texto": "A FrameNet Brasil é uma base de descrição lexicográfica sustentada por dados em corpora para o Português do Brasil fundada a partir dos desenvolvimentos da FrameNet de Berkeley para a língua inglesa."}
+{"id": "s1257", "texto": "A anotação resultou num total de 549 EG distribuídas nas seguintes classes ilustradas na Tabela 1."}
+{"id": "s1258", "texto": "Nosso normalizador nao conseguiu transformar ’agr’ em ’agora’."}
+{"id": "s1259", "texto": "O processo de anotação e descrito na seção a seguir."}
+{"id": "s1260", "texto": "Campos como nome do autor, por exemplo, não devem ser copiados, porque não se espera encontrar em nomes próprios termos associados ao tema de interesse."}

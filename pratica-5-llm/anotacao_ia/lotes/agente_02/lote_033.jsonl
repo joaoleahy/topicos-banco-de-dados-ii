@@ -1,0 +1,10 @@
+{"id": "s0321", "texto": "Nosso normalizador, tambem trocou o verbo, substituindo ’rolar’ por ’acontecer’."}
+{"id": "s0322", "texto": "Observa-se ainda o uso de deception, ou termos substitutos, como forma de ocultar, de alguém que interceptar a mensagem, a real intenção do falante."}
+{"id": "s0323", "texto": "A tabela 1 resume os resultados dos tres cenários em termos de das medidas de precisao, recall e f-measure."}
+{"id": "s0324", "texto": "Além disso, e da natureza dos textos serem incertos e imprecisos, isto e, um mesmo texto pode discorrer sobre vários temas com diferentes graus de abordagens."}
+{"id": "s0325", "texto": "A partir das chaves associadas aos provérbios da base de dados foram então construídos automaticamente um conjunto de transdutores, constituídos pelas palavras-chave de cada provérbio, admitindo um conjunto de inserções de 0 a 3 palavras e alguns sinais de pontuação entre cada palavra-chave."}
+{"id": "s0326", "texto": "Em (3), o verbo descolar seleciona o complemento direto (papel) e um complemento locativo de origem (da parede)."}
+{"id": "s0327", "texto": "As mensagens de texto que contêm as unidades lexicais são anotadas-as expressões ou palavras que satisfazem a estrutura sintática dos elementos do frame (ou papéis semânticos) são marcadas com o papel semântico correspondente."}
+{"id": "s0328", "texto": "Todos os elementos são parte da mesma frase (within s)."}
+{"id": "s0329", "texto": "Como as features presentes em foram aplicadas apenas ao Ingles, é possível observar que a maioria delas refere-se as características específicas deste idioma."}
+{"id": "s0330", "texto": "Ambos normalizadores, transformaram ’vcs’ em ’voces’, no entanto o verbo ’tão’ foi mantido pelo UGCNormal, mas alterado para ’estao’ no caso do nosso normalizador."}

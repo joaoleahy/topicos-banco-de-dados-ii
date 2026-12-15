@@ -1,0 +1,10 @@
+{"id": "s1551", "texto": "Além disso, a implementação de uma gramática léxico-funcional no XLE se aplica também à medição da complexidade de abordagens distintas de fenômenos gramaticais, ao permitir testar automaticamente hipóteses distintas sobre o mesmo fenômeno gramatical."}
+{"id": "s1552", "texto": "Figura 5: Modelagem da Construção Ergativa"}
+{"id": "s1553", "texto": "Outro aspecto importante da modelagem de construções, diz respeito à unificação."}
+{"id": "s1554", "texto": "NP (Sintagma Nominal), PP (Sintagma Preposicionado), VInf (Verbo Infinitivo), entre outros."}
+{"id": "s1555", "texto": "Corpus para treinamento Neste trabalho foi obtido um corpus em portugues para identificação das word embeddings atraves do algoritmo GloVe."}
+{"id": "s1556", "texto": "Nosso normalizador nao produziu a transformação mais adequada, no entanto foi mais coerente ao gerar a saída."}
+{"id": "s1557", "texto": "Ainda, uma parte significativa dos trabalhos restringe a analise ao tratamento da informação l exica, utilizando-se pouco de outros recursos linguísticos."}
+{"id": "s1558", "texto": "Assim, com o intuito de validar as features genericas que foram utilizadas neste trabalho para o Portugues do Brasil, o teste de Wilcoxon foi aplicado para comparar as medianas dos valores obtidos por cada conjunto de feature, avaliando se um dos conjuntos tende a ter valores maiores do que o outro."}
+{"id": "s1559", "texto": "Em pesquisas na literatura, identificamos a ferramenta LanguageTool que detecta apenas alguns tipos de desvios considerados nesta pesquisa."}
+{"id": "s1560", "texto": "A Tabela 2 apresenta features que usam o posicionamento das palavras de E1, SR ou E2 dentro da sentença como entrada para o calculo ( features 4, 6, 7, 9, e 11)."}

@@ -1,0 +1,10 @@
+{"id": "s0371", "texto": "Analise Semântica Latente (LSA) Suponhamos que um determinado corpus seja composto por t atributos e d documentos e seja representado por uma matriz termos-documentos X ∈ R t×d."}
+{"id": "s0372", "texto": "A construção do corpus e descrita no seção 3."}
+{"id": "s0373", "texto": "O analisador “search_glossary”, por sua vez, pode ser igual ao “search_content” ou também adicionar o mesmo filtro de token."}
+{"id": "s0374", "texto": "Ainda assim, dos mais de 80 mil documentos indexados, cerca de 11% apresentaram pelo menos um termo do glossário."}
+{"id": "s0375", "texto": "Trata-se, concretamente, de um exercício em que se pedia para completar um provérbio truncado, e.g."}
+{"id": "s0376", "texto": "O primeiro experimento objetivou verificar a significancia estatística dos resultados obtidos em para o Ingles."}
+{"id": "s0377", "texto": "Para desenvolver um padrão-ouro (gold standard) para comparação dos resultados"}
+{"id": "s0378", "texto": "Algumas polaridades foram definidas como negativas pelo contexto semântico, após a análise das linhas de concordância."}
+{"id": "s0379", "texto": "E, por fim, na etapa de treinamento, os dados alinhados sao usados para ensinar o tradutor."}
+{"id": "s0380", "texto": "Mas, pelo fato de o verbo ter uma prosódia semântica negativa, o esperado pelo leitor era que o falante tivesse achado a ideia ruim, não excelente, a julgar pela escolha do verbo “confessar”."}

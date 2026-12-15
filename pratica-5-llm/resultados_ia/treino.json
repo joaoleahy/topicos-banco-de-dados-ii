@@ -1,0 +1,44 @@
+{
+  "historico": [
+    {
+      "epoca": 0,
+      "loss_treino": null,
+      "loss_validacao": 0.24262124615219924
+    },
+    {
+      "epoca": 1,
+      "loss_treino": 0.15303038490506318,
+      "loss_validacao": 0.2296967409954934
+    },
+    {
+      "epoca": 2,
+      "loss_treino": 0.17387306718155743,
+      "loss_validacao": 0.07715924872228733
+    },
+    {
+      "epoca": 3,
+      "loss_treino": 0.04276150541084532,
+      "loss_validacao": 0.10438640202457489
+    },
+    {
+      "epoca": 4,
+      "loss_treino": 0.014935550878782613,
+      "loss_validacao": 0.12925391865825409
+    }
+  ],
+  "melhor_epoca": 2,
+  "melhor_loss_validacao": 0.07715924872228733,
+  "parametros_treinaveis": 16819200,
+  "parametros_totais": 1898644288,
+  "segundos_treino": 204.3499517440796,
+  "gguf": "/dados/gguf/qwen35-2b-estilo-ia-q8_0.gguf",
+  "segundos_funcao": 269.2995038032532,
+  "gpu": "NVIDIA L40S",
+  "versoes": {
+    "torch": "2.15.0",
+    "transformers": "5.27.0",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "numpy": "2.5.5"
+  }
+}
