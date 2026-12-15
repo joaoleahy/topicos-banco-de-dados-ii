@@ -10,22 +10,38 @@ O Ollama só executa modelos; ele não treina. Por isso o pipeline é:
 Tudo roda em GPU no Modal. Os pesos, os GGUF e os modelos do Ollama ficam no
 volume `pratica-5-qwen`; só os resultados (dicts/listas) voltam para a máquina local.
 
-Uso pelo notebook:
+No Google Colab as mesmas funções rodam na GPU do próprio Colab, sem Modal. Isso
+acontece quando a variável de ambiente PRATICA5_DADOS está definida: ela indica a
+pasta dos pesos (ver `ml/colab.py`).
 
-    from ml.nuvem import app, preparar_base, treinar, classificar
-    with modal.enable_output(), app.run():
-        preparar_base.remote()
+Uso pelo notebook, nos dois casos:
+
+    from ml.nuvem import executar, preparar_base, treinar, classificar
+    executar(preparar_base)
 """
 
 from __future__ import annotations
+
+import os
 
 import modal
 
 MODELO_HF = "Qwen/Qwen3.5-2B"
 LLAMA_CPP_COMMIT = "0bc838c75ca2daedab8791077f954a0b8eff0c15"
+LLAMA_CPP = "/opt/llama.cpp"
 GPU = "L40S"
+PACOTES = [
+    "transformers==5.27.0",
+    "peft==0.22.0",
+    "accelerate",
+    "sentencepiece",
+    "protobuf",
+    "numpy",
+    "requests",
+]
 
-DADOS = "/dados"
+LOCAL = "PRATICA5_DADOS" in os.environ  # True no Colab; nunca no container do Modal
+DADOS = os.environ.get("PRATICA5_DADOS", "/dados")
 DIR_BASE = f"{DADOS}/modelos/qwen35-2b-base"
 DIR_ADAPTER = f"{DADOS}/modelos/qwen35-2b-estilo-lora"
 DIR_AJUSTADO = f"{DADOS}/modelos/qwen35-2b-estilo"
@@ -40,21 +56,12 @@ volume = modal.Volume.from_name("pratica-5-qwen", create_if_missing=True)
 imagem = (
     modal.Image.debian_slim(python_version="3.12")
     .apt_install("git", "curl", "ca-certificates", "zstd")
-    .pip_install(
-        "torch==2.15.0",
-        "transformers==5.27.0",
-        "peft==0.22.0",
-        "accelerate",
-        "sentencepiece",
-        "protobuf",
-        "numpy",
-        "requests",
-    )
+    .pip_install("torch==2.15.0", *PACOTES)
     .run_commands(
-        "mkdir -p /opt/llama.cpp && cd /opt/llama.cpp && git init -q"
+        f"mkdir -p {LLAMA_CPP} && cd {LLAMA_CPP} && git init -q"
         " && git remote add origin https://github.com/ggml-org/llama.cpp"
         f" && git fetch -q --depth 1 origin {LLAMA_CPP_COMMIT} && git checkout -q FETCH_HEAD",
-        "pip install /opt/llama.cpp/gguf-py",
+        f"pip install {LLAMA_CPP}/gguf-py",
         "curl -fsSL https://ollama.com/install.sh | sh",
     )
     .env({"HF_HOME": f"{DADOS}/hf", "OLLAMA_MODELS": f"{DADOS}/ollama"})
@@ -64,9 +71,35 @@ imagem = (
 app = modal.App("pratica-5-qwen-estilo", image=imagem)
 
 
+def executar(funcao, *args):
+    """Roda uma das etapas abaixo: no Modal ou, no Colab, neste mesmo processo."""
+    if not LOCAL:
+        with modal.enable_output(), app.run():
+            return funcao.remote(*args)
+
+    import gc
+    import warnings
+
+    import torch
+
+    # O Modal avisa que o volume não está montado; aqui ele não é usado.
+    warnings.filterwarnings("ignore", message=".*executing locally.*")
+    try:
+        return funcao.local(*args)
+    finally:
+        # As etapas dividem a mesma GPU: libera a memória para a próxima (e para o Ollama).
+        gc.collect()
+        torch.cuda.empty_cache()
+
+
 # ---------------------------------------------------------------------------
-# Auxiliares (executam dentro do container)
+# Auxiliares (executam dentro do container ou no Colab)
 # ---------------------------------------------------------------------------
+
+def _gravar_volume() -> None:
+    if not LOCAL:
+        volume.commit()
+
 
 def _prompt(tokenizer, texto: str) -> str:
     """Prompt no formato de chat do Qwen, com o modo de raciocínio desligado."""
@@ -79,12 +112,13 @@ def _prompt(tokenizer, texto: str) -> str:
 
 def _converter_gguf(origem: str, destino: str) -> None:
     import subprocess
+    import sys
     from pathlib import Path
 
     Path(destino).parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(
         [
-            "python", "/opt/llama.cpp/convert_hf_to_gguf.py", origem,
+            sys.executable, f"{LLAMA_CPP}/convert_hf_to_gguf.py", origem,
             "--outfile", destino, "--outtype", "q8_0",
         ],
         check=True,
@@ -114,7 +148,7 @@ def preparar_base(forcar: bool = False) -> str:
         return GGUF["base"]
     _salvar_base(DIR_BASE)
     _converter_gguf(DIR_BASE, GGUF["base"])
-    volume.commit()
+    _gravar_volume()
     return GGUF["base"]
 
 
@@ -151,6 +185,23 @@ def _lotes(itens: list[dict], tamanho: int, pad_id: int, embaralhar: bool, gerad
             "labels": torch.tensor(rot),
             "attention_mask": torch.tensor(mask),
         }
+
+
+def _perda(modelo, lote: dict):
+    """Perda nos tokens da resposta.
+
+    No Colab, calcula a saída só a partir da resposta. O valor é o mesmo, porque o
+    prompt não entra na perda, e a memória cabe em uma GPU T4 (16 GB).
+    """
+    if not LOCAL:
+        return modelo(**lote).loss
+    rotulos = lote["labels"]
+    primeiro = int((rotulos != -100).any(dim=0).nonzero()[0])
+    manter = rotulos.shape[1] - max(0, primeiro - 1)  # o token anterior prevê o primeiro da resposta
+    return modelo(
+        input_ids=lote["input_ids"], attention_mask=lote["attention_mask"],
+        labels=rotulos[:, -manter:], logits_to_keep=manter,
+    ).loss
 
 
 @app.function(gpu=GPU, volumes={DADOS: volume}, timeout=60 * 60)
@@ -202,7 +253,7 @@ def treinar(treino: list[dict], validacao: list[dict], config: dict) -> dict:
             for lote in _lotes(itens_val, config["batch_size"], pad_id, False, None):
                 lote = {k: v.to("cuda") for k, v in lote.items()}
                 alvos = int((lote["labels"][:, 1:] != -100).sum())
-                soma += modelo(**lote).loss.item() * alvos
+                soma += _perda(modelo, lote).item() * alvos
                 n += alvos
         return soma / max(1, n)
 
@@ -216,7 +267,7 @@ def treinar(treino: list[dict], validacao: list[dict], config: dict) -> dict:
         soma, n = 0.0, 0
         for lote in _lotes(itens_treino, config["batch_size"], pad_id, True, gerador):
             lote = {k: v.to("cuda") for k, v in lote.items()}
-            perda = modelo(**lote).loss
+            perda = _perda(modelo, lote)
             perda.backward()
             torch.nn.utils.clip_grad_norm_(modelo.parameters(), 1.0)
             otimizador.step()
@@ -247,7 +298,7 @@ def treinar(treino: list[dict], validacao: list[dict], config: dict) -> dict:
     fundido.save_pretrained(DIR_AJUSTADO)
     tokenizer.save_pretrained(DIR_AJUSTADO)
     _converter_gguf(DIR_AJUSTADO, GGUF["ajustado"])
-    volume.commit()
+    _gravar_volume()
 
     return {
         "historico": historico,
@@ -314,7 +365,8 @@ def classificar(textos: list[str], variante: str) -> dict:
 
     if variante not in GGUF:
         raise ValueError(f"variante deve ser uma de {list(GGUF)}")
-    volume.reload()
+    if not LOCAL:
+        volume.reload()
     tokenizer = AutoTokenizer.from_pretrained(MODELO_HF)
     processo = _subir_ollama()
     try:
